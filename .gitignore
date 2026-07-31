@@ -1,0 +1,9 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+
+# Test/coverage artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
