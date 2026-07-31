@@ -15,8 +15,7 @@ Responsibilities
 from __future__ import annotations
 
 import logging
-import re
-from typing import Any, Optional
+from typing import Optional
 
 from backend.config import get_settings
 

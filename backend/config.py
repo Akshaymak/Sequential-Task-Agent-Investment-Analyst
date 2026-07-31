@@ -10,7 +10,6 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import List
 
-from pydantic import AnyHttpUrl, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

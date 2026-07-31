@@ -18,7 +18,6 @@ import hashlib
 import logging
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
-from typing import Any
 from urllib.parse import quote_plus
 
 import httpx

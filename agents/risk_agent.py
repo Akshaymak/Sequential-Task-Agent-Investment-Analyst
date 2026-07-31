@@ -24,7 +24,7 @@ A Risk Level label (Low / Medium / High / Very High) is assigned.
 from __future__ import annotations
 
 import logging
-from typing import Any, Optional
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +88,6 @@ def _score_market(info: dict) -> tuple[float, str]:
     beta = info.get("beta") or 1.0
     high52 = info.get("fiftyTwoWeekHigh") or 0
     low52 = info.get("fiftyTwoWeekLow") or 0
-    price = info.get("regularMarketPrice") or 0
 
     beta_score = min(100, max(0, (beta - 0.5) / 1.5 * 80))
 
