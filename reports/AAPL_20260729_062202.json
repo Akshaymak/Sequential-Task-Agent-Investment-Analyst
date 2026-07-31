@@ -1,0 +1,505 @@
+{
+  "ticker": "AAPL",
+  "timestamp": "2026-07-29T06:21:54.987761",
+  "analyst_ratings": [],
+  "earnings_history": [],
+  "sec_filings": [],
+  "_run_id": "2bcf743c-be2",
+  "validation_report": {
+    "ticker": "AAPL",
+    "is_valid": true,
+    "issue_count": 9,
+    "issues": [
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Total Revenue",
+        "field": "income_statement.Total Revenue"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Net Income",
+        "field": "income_statement.Net Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Gross Profit",
+        "field": "income_statement.Gross Profit"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Operating Income",
+        "field": "income_statement.Operating Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Assets",
+        "field": "balance_sheet.Total Assets"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Liabilities Net Minority Interest",
+        "field": "balance_sheet.Total Liabilities Net Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Equity Gross Minority Interest",
+        "field": "balance_sheet.Total Equity Gross Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Free Cash Flow",
+        "field": "cash_flow.Free Cash Flow"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Operating Cash Flow",
+        "field": "cash_flow.Operating Cash Flow"
+      }
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "timestamp": "2026-07-29T06:21:54.987761"
+  },
+  "kpis": {
+    "revenue": null,
+    "net_income": null,
+    "gross_profit": null,
+    "operating_income": null,
+    "ebitda": 159975997440,
+    "interest_expense": null,
+    "total_assets": null,
+    "total_liabilities": null,
+    "total_equity": null,
+    "current_assets": null,
+    "current_liabilities": null,
+    "total_debt": 84710998016,
+    "cash": 68507000832,
+    "inventory": null,
+    "book_value_per_share": 7.26,
+    "free_cash_flow": 101090746368,
+    "operating_cash_flow": null,
+    "eps": 8.33,
+    "pe_ratio": 40.825928,
+    "peg_ratio": 2.71,
+    "pb_ratio": 46.84297,
+    "dividend_yield": 0.32,
+    "market_cap": 4994876047360,
+    "shares_outstanding": 14687356000
+  },
+  "ratios": {
+    "current_ratio": null,
+    "quick_ratio": null,
+    "debt_equity_ratio": null,
+    "interest_coverage": null,
+    "gross_margin": null,
+    "operating_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "roa": null,
+    "free_cash_flow_margin": null,
+    "revenue_growth_yoy": null,
+    "eps_growth_yoy": null,
+    "pe_ratio": 40.825928,
+    "pb_ratio": 46.84297,
+    "peg_ratio": 2.71,
+    "ps_ratio": null,
+    "ev_ebitda": 31.3239,
+    "dividend_yield": 32.0,
+    "payout_ratio": 12.59
+  },
+  "competitor_analysis": {
+    "target": "AAPL",
+    "peers": [
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "META"
+    ],
+    "comparison_table": [
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "sector": "Technology",
+        "market_cap": 4994876047360,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 159975997440,
+        "eps": 8.33,
+        "pe_ratio": 40.825928,
+        "pb_ratio": 46.84297,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 32.0,
+        "current_price": 340.08,
+        "rank": 1
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft Corporation",
+        "sector": "Technology",
+        "market_cap": 2921974988800,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 184457003008,
+        "eps": 16.99,
+        "pe_ratio": 23.151855,
+        "pb_ratio": 7.05219,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 94.0,
+        "current_price": 393.35,
+        "rank": 3
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc.",
+        "sector": "Communication Services",
+        "market_cap": 4081251516416,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 173164003328,
+        "eps": 20.36,
+        "pe_ratio": 16.39047,
+        "pb_ratio": 6.5567036,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 27.0,
+        "current_price": 333.71,
+        "rank": 2
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon.com, Inc.",
+        "sector": "Consumer Cyclical",
+        "market_cap": 2483386318848,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 155860992000,
+        "eps": 8.33,
+        "pe_ratio": 27.714287,
+        "pb_ratio": 5.6179886,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": null,
+        "current_price": 230.86,
+        "rank": 4
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms, Inc.",
+        "sector": "Communication Services",
+        "market_cap": 1506325692416,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 109308002304,
+        "eps": 27.47,
+        "pe_ratio": 21.602112,
+        "pb_ratio": 6.1805167,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 35.0,
+        "current_price": 593.41,
+        "rank": 5
+      }
+    ],
+    "ranked": [
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "sector": "Technology",
+        "market_cap": 4994876047360,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 159975997440,
+        "eps": 8.33,
+        "pe_ratio": 40.825928,
+        "pb_ratio": 46.84297,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 32.0,
+        "current_price": 340.08,
+        "rank": 1
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc.",
+        "sector": "Communication Services",
+        "market_cap": 4081251516416,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 173164003328,
+        "eps": 20.36,
+        "pe_ratio": 16.39047,
+        "pb_ratio": 6.5567036,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 27.0,
+        "current_price": 333.71,
+        "rank": 2
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft Corporation",
+        "sector": "Technology",
+        "market_cap": 2921974988800,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 184457003008,
+        "eps": 16.99,
+        "pe_ratio": 23.151855,
+        "pb_ratio": 7.05219,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 94.0,
+        "current_price": 393.35,
+        "rank": 3
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon.com, Inc.",
+        "sector": "Consumer Cyclical",
+        "market_cap": 2483386318848,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 155860992000,
+        "eps": 8.33,
+        "pe_ratio": 27.714287,
+        "pb_ratio": 5.6179886,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": null,
+        "current_price": 230.86,
+        "rank": 4
+      },
+      {
+        "ticker": "META",
+        "name": "Meta Platforms, Inc.",
+        "sector": "Communication Services",
+        "market_cap": 1506325692416,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 109308002304,
+        "eps": 27.47,
+        "pe_ratio": 21.602112,
+        "pb_ratio": 6.1805167,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 35.0,
+        "current_price": 593.41,
+        "rank": 5
+      }
+    ],
+    "best_value_pe": {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc.",
+      "sector": "Communication Services",
+      "market_cap": 4081251516416,
+      "revenue": null,
+      "net_income": null,
+      "ebitda": 173164003328,
+      "eps": 20.36,
+      "pe_ratio": 16.39047,
+      "pb_ratio": 6.5567036,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "roe": null,
+      "debt_equity_ratio": null,
+      "dividend_yield": 27.0,
+      "current_price": 333.71,
+      "rank": 2
+    },
+    "highest_margin": null,
+    "fastest_growth": null
+  },
+  "news": [],
+  "sentiment_analysis": {
+    "aggregate": {
+      "overall_sentiment": "neutral",
+      "average_confidence": 0.0,
+      "average_risk_score": 50.0,
+      "positive_count": 0,
+      "neutral_count": 0,
+      "negative_count": 0,
+      "total_articles": 0,
+      "key_events": []
+    },
+    "articles": []
+  },
+  "risk_assessment": {
+    "overall_risk_score": 54.8,
+    "risk_level": "High",
+    "dimensions": {
+      "liquidity": {
+        "score": 90.0,
+        "note": "Current ratio=0.00, Quick ratio=0.00"
+      },
+      "market": {
+        "score": 43.99,
+        "note": "Beta=1.10, 52-week range 70.2%"
+      },
+      "sector": {
+        "score": 55,
+        "note": "Sector=Technology"
+      },
+      "valuation": {
+        "score": 95.0,
+        "note": "PE=40.8 (high); PB=46.8 (very high)"
+      },
+      "debt": {
+        "score": 20.0,
+        "note": "D/E=0.00, Interest coverage=0.0"
+      },
+      "news_sentiment": {
+        "score": 50.0,
+        "note": "Sentiment=neutral, events=[]"
+      },
+      "macroeconomic": {
+        "score": 55.0,
+        "note": "Macro risk based on static baseline (update with live feed)"
+      },
+      "earnings": {
+        "score": 50.0,
+        "note": "EPS growth YoY=0.0%, earnings misses last 4Q=0"
+      }
+    },
+    "weights": {
+      "liquidity": 0.12,
+      "market": 0.15,
+      "sector": 0.08,
+      "valuation": 0.12,
+      "debt": 0.18,
+      "news_sentiment": 0.15,
+      "macroeconomic": 0.1,
+      "earnings": 0.1
+    }
+  },
+  "predictions": {
+    "short_term": {
+      "horizon": "1-4 weeks",
+      "outlook": "bullish",
+      "rationale": "Based on 4 bullish and 0 bearish technical signals; RSI=58.93",
+      "price_target": {
+        "low": 296.75,
+        "mid": 389.06,
+        "high": 481.38
+      },
+      "confidence": 0.85
+    },
+    "medium_term": {
+      "horizon": "3-6 months",
+      "outlook": "bullish",
+      "rationale": "Trend continuation expected unless macro environment changes.",
+      "price_target": {
+        "low": 259.82,
+        "mid": 398.3,
+        "high": 536.77
+      },
+      "confidence": 0.7224999999999999
+    },
+    "long_term": {
+      "horizon": "1-2 years",
+      "outlook": "bullish",
+      "rationale": "Long-term driven by fundamentals and earnings growth trajectory.",
+      "price_target": {
+        "low": 185.97,
+        "mid": 416.76,
+        "high": 647.54
+      },
+      "confidence": 0.595
+    },
+    "technical_analysis": {
+      "current_price": 336.9100036621094,
+      "sma20": 317.04199981689453,
+      "sma50": 306.9922003173828,
+      "sma200": 276.0691979217529,
+      "ema12": 325.10728414518053,
+      "ema26": 316.63413840609354,
+      "macd": 8.473145739086988,
+      "rsi14": 58.93,
+      "momentum_20d": 18.7223,
+      "signals": [
+        "price_above_sma20",
+        "price_above_sma50",
+        "price_above_sma200",
+        "positive_macd"
+      ],
+      "bullish_signal_count": 4,
+      "bearish_signal_count": 0
+    }
+  },
+  "recommendation": {
+    "ticker": "AAPL",
+    "recommendation": "Hold",
+    "confidence": 0.6418,
+    "risk_level": "high",
+    "investment_horizon": "medium",
+    "composite_score": 40.3,
+    "score_breakdown": {
+      "valuation_score": 2.5,
+      "fundamental_score": 16.5,
+      "sentiment_score": 10.0,
+      "risk_inv_score": 11.3,
+      "total": 40.3
+    },
+    "reasoning": "Recommendation: Hold. Risk is assessed as High (score: 55/100). Market sentiment is neutral. ",
+    "supporting_evidence": {
+      "pe_ratio": 40.825928,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "overall_risk_score": 54.8,
+      "news_sentiment": "neutral",
+      "short_term_outlook": "bullish"
+    }
+  }
+}

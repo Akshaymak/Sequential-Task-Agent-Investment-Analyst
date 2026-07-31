@@ -1,0 +1,101 @@
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------------------
+  # FastAPI Backend
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: investment-analyst-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./investment_agent.db
+      - REDIS_URL=redis://redis:6379/0
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./investment_agent.db:/app/investment_agent.db
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - investment-net
+
+  # ---------------------------------------------------------------------------
+  # React Frontend
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: investment-analyst-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - investment-net
+
+  # ---------------------------------------------------------------------------
+  # Redis  (caching + Celery broker)
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: investment-analyst-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - investment-net
+
+  # ---------------------------------------------------------------------------
+  # IBM Langflow  (self-hosted)
+  # ---------------------------------------------------------------------------
+  langflow:
+    image: logspace/langflow:latest
+    container_name: investment-analyst-langflow
+    ports:
+      - "7860:7860"
+    environment:
+      - LANGFLOW_AUTO_LOGIN=false
+    volumes:
+      - langflow_data:/root/.cache/langflow
+      - ./workflows/langflow.json:/app/flows/investment-analyst.json:ro
+    restart: unless-stopped
+    networks:
+      - investment-net
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL  (optional — comment-in for production)
+  # ---------------------------------------------------------------------------
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: investment-analyst-postgres
+  #   environment:
+  #     POSTGRES_DB: investment_agent
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+  #   networks:
+  #     - investment-net
+
+volumes:
+  redis_data:
+  langflow_data:
+  # postgres_data:
+
+networks:
+  investment-net:
+    driver: bridge

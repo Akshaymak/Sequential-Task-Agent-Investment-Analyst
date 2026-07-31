@@ -1,0 +1,500 @@
+{
+  "ticker": "AMZN",
+  "timestamp": "2026-07-29T06:03:32.017141",
+  "analyst_ratings": [],
+  "earnings_history": [],
+  "sec_filings": [],
+  "_run_id": "94207365-20a",
+  "validation_report": {
+    "ticker": "AMZN",
+    "is_valid": true,
+    "issue_count": 9,
+    "issues": [
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Total Revenue",
+        "field": "income_statement.Total Revenue"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Net Income",
+        "field": "income_statement.Net Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Gross Profit",
+        "field": "income_statement.Gross Profit"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Operating Income",
+        "field": "income_statement.Operating Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Assets",
+        "field": "balance_sheet.Total Assets"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Liabilities Net Minority Interest",
+        "field": "balance_sheet.Total Liabilities Net Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Equity Gross Minority Interest",
+        "field": "balance_sheet.Total Equity Gross Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Free Cash Flow",
+        "field": "cash_flow.Free Cash Flow"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Operating Cash Flow",
+        "field": "cash_flow.Operating Cash Flow"
+      }
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "timestamp": "2026-07-29T06:03:32.017141"
+  },
+  "kpis": {
+    "revenue": null,
+    "net_income": null,
+    "gross_profit": null,
+    "operating_income": null,
+    "ebitda": 155860992000,
+    "interest_expense": null,
+    "total_assets": null,
+    "total_liabilities": null,
+    "total_equity": null,
+    "current_assets": null,
+    "current_liabilities": null,
+    "total_debt": 235540004864,
+    "cash": 143088992256,
+    "inventory": null,
+    "book_value_per_share": 41.093,
+    "free_cash_flow": 9806624768,
+    "operating_cash_flow": null,
+    "eps": 8.33,
+    "pe_ratio": 27.714287,
+    "peg_ratio": 1.24,
+    "pb_ratio": 5.6179886,
+    "dividend_yield": null,
+    "market_cap": 2483386318848,
+    "shares_outstanding": 10757109436
+  },
+  "ratios": {
+    "current_ratio": null,
+    "quick_ratio": null,
+    "debt_equity_ratio": null,
+    "interest_coverage": null,
+    "gross_margin": null,
+    "operating_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "roa": null,
+    "free_cash_flow_margin": null,
+    "revenue_growth_yoy": null,
+    "eps_growth_yoy": null,
+    "pe_ratio": 27.714287,
+    "pb_ratio": 5.6179886,
+    "peg_ratio": 1.24,
+    "ps_ratio": null,
+    "ev_ebitda": 16.5265,
+    "dividend_yield": null,
+    "payout_ratio": null
+  },
+  "competitor_analysis": {
+    "target": "AMZN",
+    "peers": [
+      "MSFT",
+      "GOOGL",
+      "BABA",
+      "JD"
+    ],
+    "comparison_table": [
+      {
+        "ticker": "AMZN",
+        "name": "Amazon.com, Inc.",
+        "sector": "Consumer Cyclical",
+        "market_cap": 2483386318848,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 155860992000,
+        "eps": 8.33,
+        "pe_ratio": 27.714287,
+        "pb_ratio": 5.6179886,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": null,
+        "current_price": 230.86,
+        "rank": 3
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft Corporation",
+        "sector": "Technology",
+        "market_cap": 2921974988800,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 184457003008,
+        "eps": 16.99,
+        "pe_ratio": 23.151855,
+        "pb_ratio": 7.05219,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 94.0,
+        "current_price": 393.35,
+        "rank": 2
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc.",
+        "sector": "Communication Services",
+        "market_cap": 4081251516416,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 173164003328,
+        "eps": 20.36,
+        "pe_ratio": 16.39047,
+        "pb_ratio": 6.5567036,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 27.0,
+        "current_price": 333.71,
+        "rank": 1
+      },
+      {
+        "ticker": "BABA",
+        "name": "Alibaba Group Holding Limited",
+        "sector": "Consumer Cyclical",
+        "market_cap": 276095729664,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 110100996096,
+        "eps": 6.51,
+        "pe_ratio": 17.694317,
+        "pb_ratio": 1.7078652,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 91.0,
+        "current_price": 115.19,
+        "rank": 4
+      },
+      {
+        "ticker": "JD",
+        "name": "JD.com, Inc.",
+        "sector": "Consumer Cyclical",
+        "market_cap": 42932396032,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 7084000256,
+        "eps": 1.41,
+        "pe_ratio": 22.5461,
+        "pb_ratio": 1.3639548,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 323.0,
+        "current_price": 31.79,
+        "rank": 5
+      }
+    ],
+    "ranked": [
+      {
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc.",
+        "sector": "Communication Services",
+        "market_cap": 4081251516416,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 173164003328,
+        "eps": 20.36,
+        "pe_ratio": 16.39047,
+        "pb_ratio": 6.5567036,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 27.0,
+        "current_price": 333.71,
+        "rank": 1
+      },
+      {
+        "ticker": "MSFT",
+        "name": "Microsoft Corporation",
+        "sector": "Technology",
+        "market_cap": 2921974988800,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 184457003008,
+        "eps": 16.99,
+        "pe_ratio": 23.151855,
+        "pb_ratio": 7.05219,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 94.0,
+        "current_price": 393.35,
+        "rank": 2
+      },
+      {
+        "ticker": "AMZN",
+        "name": "Amazon.com, Inc.",
+        "sector": "Consumer Cyclical",
+        "market_cap": 2483386318848,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 155860992000,
+        "eps": 8.33,
+        "pe_ratio": 27.714287,
+        "pb_ratio": 5.6179886,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": null,
+        "current_price": 230.86,
+        "rank": 3
+      },
+      {
+        "ticker": "BABA",
+        "name": "Alibaba Group Holding Limited",
+        "sector": "Consumer Cyclical",
+        "market_cap": 276095729664,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 110100996096,
+        "eps": 6.51,
+        "pe_ratio": 17.694317,
+        "pb_ratio": 1.7078652,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 91.0,
+        "current_price": 115.19,
+        "rank": 4
+      },
+      {
+        "ticker": "JD",
+        "name": "JD.com, Inc.",
+        "sector": "Consumer Cyclical",
+        "market_cap": 42932396032,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": 7084000256,
+        "eps": 1.41,
+        "pe_ratio": 22.5461,
+        "pb_ratio": 1.3639548,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 323.0,
+        "current_price": 31.79,
+        "rank": 5
+      }
+    ],
+    "best_value_pe": {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc.",
+      "sector": "Communication Services",
+      "market_cap": 4081251516416,
+      "revenue": null,
+      "net_income": null,
+      "ebitda": 173164003328,
+      "eps": 20.36,
+      "pe_ratio": 16.39047,
+      "pb_ratio": 6.5567036,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "roe": null,
+      "debt_equity_ratio": null,
+      "dividend_yield": 27.0,
+      "current_price": 333.71,
+      "rank": 1
+    },
+    "highest_margin": null,
+    "fastest_growth": null
+  },
+  "news": [],
+  "sentiment_analysis": {
+    "aggregate": {
+      "overall_sentiment": "neutral",
+      "average_confidence": 0.0,
+      "average_risk_score": 50.0,
+      "positive_count": 0,
+      "neutral_count": 0,
+      "negative_count": 0,
+      "total_articles": 0,
+      "key_events": []
+    },
+    "articles": []
+  },
+  "risk_assessment": {
+    "overall_risk_score": 52.73,
+    "risk_level": "High",
+    "dimensions": {
+      "liquidity": {
+        "score": 90.0,
+        "note": "Current ratio=0.00, Quick ratio=0.00"
+      },
+      "market": {
+        "score": 42.48,
+        "note": "Beta=1.46, 52-week range 42.1%"
+      },
+      "sector": {
+        "score": 65,
+        "note": "Sector=Consumer Cyclical"
+      },
+      "valuation": {
+        "score": 73.0,
+        "note": "PE=27.7 (elevated)"
+      },
+      "debt": {
+        "score": 20.0,
+        "note": "D/E=0.00, Interest coverage=0.0"
+      },
+      "news_sentiment": {
+        "score": 50.0,
+        "note": "Sentiment=neutral, events=[]"
+      },
+      "macroeconomic": {
+        "score": 55.0,
+        "note": "Macro risk based on static baseline (update with live feed)"
+      },
+      "earnings": {
+        "score": 50.0,
+        "note": "EPS growth YoY=0.0%, earnings misses last 4Q=0"
+      }
+    },
+    "weights": {
+      "liquidity": 0.12,
+      "market": 0.15,
+      "sector": 0.08,
+      "valuation": 0.12,
+      "debt": 0.18,
+      "news_sentiment": 0.15,
+      "macroeconomic": 0.1,
+      "earnings": 0.1
+    }
+  },
+  "predictions": {
+    "short_term": {
+      "horizon": "1-4 weeks",
+      "outlook": "neutral",
+      "rationale": "Based on 0 bullish and 0 bearish technical signals; RSI=49.89",
+      "price_target": {
+        "low": 174.61,
+        "mid": 235.48,
+        "high": 296.34
+      },
+      "confidence": 0.5
+    },
+    "medium_term": {
+      "horizon": "3-6 months",
+      "outlook": "neutral",
+      "rationale": "Trend continuation expected unless macro environment changes.",
+      "price_target": {
+        "low": 144.18,
+        "mid": 235.48,
+        "high": 326.78
+      },
+      "confidence": 0.425
+    },
+    "long_term": {
+      "horizon": "1-2 years",
+      "outlook": "neutral",
+      "rationale": "Long-term driven by fundamentals and earnings growth trajectory.",
+      "price_target": {
+        "low": 83.31,
+        "mid": 235.48,
+        "high": 387.64
+      },
+      "confidence": 0.35
+    },
+    "technical_analysis": {
+      "current_price": 230.86000061035156,
+      "sma20": 243.30699996948243,
+      "sma50": 247.72120056152343,
+      "sma200": 234.66445014953612,
+      "ema12": 239.3431978890572,
+      "ema26": 242.70967280447056,
+      "macd": -3.366474915413363,
+      "rsi14": 49.89,
+      "momentum_20d": -3.8644,
+      "signals": [],
+      "bullish_signal_count": 0,
+      "bearish_signal_count": 0
+    }
+  },
+  "recommendation": {
+    "ticker": "AMZN",
+    "recommendation": "Hold",
+    "confidence": 0.7049,
+    "risk_level": "high",
+    "investment_horizon": "medium",
+    "composite_score": 50.82,
+    "score_breakdown": {
+      "valuation_score": 12.5,
+      "fundamental_score": 16.5,
+      "sentiment_score": 10.0,
+      "risk_inv_score": 11.82,
+      "total": 50.82
+    },
+    "reasoning": "Recommendation: Hold. Risk is assessed as High (score: 53/100). Market sentiment is neutral. ",
+    "supporting_evidence": {
+      "pe_ratio": 27.714287,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "overall_risk_score": 52.73,
+      "news_sentiment": "neutral",
+      "short_term_outlook": "neutral"
+    }
+  }
+}

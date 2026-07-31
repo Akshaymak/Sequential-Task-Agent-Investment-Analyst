@@ -1,0 +1,505 @@
+{
+  "ticker": "JPM",
+  "timestamp": "2026-07-28T13:02:21.191185",
+  "analyst_ratings": [],
+  "earnings_history": [],
+  "sec_filings": [],
+  "_run_id": "d7e13aa6-f7f",
+  "validation_report": {
+    "ticker": "JPM",
+    "is_valid": true,
+    "issue_count": 9,
+    "issues": [
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Total Revenue",
+        "field": "income_statement.Total Revenue"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Net Income",
+        "field": "income_statement.Net Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Gross Profit",
+        "field": "income_statement.Gross Profit"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Operating Income",
+        "field": "income_statement.Operating Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Assets",
+        "field": "balance_sheet.Total Assets"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Liabilities Net Minority Interest",
+        "field": "balance_sheet.Total Liabilities Net Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Equity Gross Minority Interest",
+        "field": "balance_sheet.Total Equity Gross Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Free Cash Flow",
+        "field": "cash_flow.Free Cash Flow"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Operating Cash Flow",
+        "field": "cash_flow.Operating Cash Flow"
+      }
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "timestamp": "2026-07-28T13:02:21.193419"
+  },
+  "kpis": {
+    "revenue": null,
+    "net_income": null,
+    "gross_profit": null,
+    "operating_income": null,
+    "ebitda": null,
+    "interest_expense": null,
+    "total_assets": null,
+    "total_liabilities": null,
+    "total_equity": null,
+    "current_assets": null,
+    "current_liabilities": null,
+    "total_debt": 1333832974336,
+    "cash": 1818026049536,
+    "inventory": null,
+    "book_value_per_share": 133.007,
+    "free_cash_flow": null,
+    "operating_cash_flow": null,
+    "eps": 23.33,
+    "pe_ratio": 15.267896,
+    "peg_ratio": 1.77,
+    "pb_ratio": 2.6780546,
+    "dividend_yield": 1.68,
+    "market_cap": 946850889728,
+    "shares_outstanding": 2658200000
+  },
+  "ratios": {
+    "current_ratio": null,
+    "quick_ratio": null,
+    "debt_equity_ratio": null,
+    "interest_coverage": null,
+    "gross_margin": null,
+    "operating_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "roa": null,
+    "free_cash_flow_margin": null,
+    "revenue_growth_yoy": null,
+    "eps_growth_yoy": null,
+    "pe_ratio": 15.267896,
+    "pb_ratio": 2.6780546,
+    "peg_ratio": 1.77,
+    "ps_ratio": null,
+    "ev_ebitda": null,
+    "dividend_yield": 168.0,
+    "payout_ratio": 25.71
+  },
+  "competitor_analysis": {
+    "target": "JPM",
+    "peers": [
+      "BAC",
+      "WFC",
+      "GS",
+      "MS"
+    ],
+    "comparison_table": [
+      {
+        "ticker": "JPM",
+        "name": "JP Morgan Chase & Co.",
+        "sector": "Financial Services",
+        "market_cap": 946850889728,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 23.33,
+        "pe_ratio": 15.267896,
+        "pb_ratio": 2.6780546,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 168.0,
+        "current_price": 356.2,
+        "rank": 1
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America Corporation",
+        "sector": "Financial Services",
+        "market_cap": 440911200256,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 4.33,
+        "pe_ratio": 14.34873,
+        "pb_ratio": 1.5792284,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 206.0,
+        "current_price": 62.13,
+        "rank": 2
+      },
+      {
+        "ticker": "WFC",
+        "name": "Wells Fargo & Company",
+        "sector": "Financial Services",
+        "market_cap": 267062722560,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 6.88,
+        "pe_ratio": 12.684592,
+        "pb_ratio": 1.6405985,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 206.0,
+        "current_price": 87.27,
+        "rank": 5
+      },
+      {
+        "ticker": "GS",
+        "name": "Goldman Sachs Group, Inc. (The)",
+        "sector": "Financial Services",
+        "market_cap": 309235613696,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 64.78,
+        "pe_ratio": 16.181383,
+        "pb_ratio": 2.8604915,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 191.0,
+        "current_price": 1048.23,
+        "rank": 4
+      },
+      {
+        "ticker": "MS",
+        "name": "Morgan Stanley",
+        "sector": "Financial Services",
+        "market_cap": 337288331264,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 12.38,
+        "pe_ratio": 17.331179,
+        "pb_ratio": 3.2421649,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 214.0,
+        "current_price": 214.56,
+        "rank": 3
+      }
+    ],
+    "ranked": [
+      {
+        "ticker": "JPM",
+        "name": "JP Morgan Chase & Co.",
+        "sector": "Financial Services",
+        "market_cap": 946850889728,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 23.33,
+        "pe_ratio": 15.267896,
+        "pb_ratio": 2.6780546,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 168.0,
+        "current_price": 356.2,
+        "rank": 1
+      },
+      {
+        "ticker": "BAC",
+        "name": "Bank of America Corporation",
+        "sector": "Financial Services",
+        "market_cap": 440911200256,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 4.33,
+        "pe_ratio": 14.34873,
+        "pb_ratio": 1.5792284,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 206.0,
+        "current_price": 62.13,
+        "rank": 2
+      },
+      {
+        "ticker": "MS",
+        "name": "Morgan Stanley",
+        "sector": "Financial Services",
+        "market_cap": 337288331264,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 12.38,
+        "pe_ratio": 17.331179,
+        "pb_ratio": 3.2421649,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 214.0,
+        "current_price": 214.56,
+        "rank": 3
+      },
+      {
+        "ticker": "GS",
+        "name": "Goldman Sachs Group, Inc. (The)",
+        "sector": "Financial Services",
+        "market_cap": 309235613696,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 64.78,
+        "pe_ratio": 16.181383,
+        "pb_ratio": 2.8604915,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 191.0,
+        "current_price": 1048.23,
+        "rank": 4
+      },
+      {
+        "ticker": "WFC",
+        "name": "Wells Fargo & Company",
+        "sector": "Financial Services",
+        "market_cap": 267062722560,
+        "revenue": null,
+        "net_income": null,
+        "ebitda": null,
+        "eps": 6.88,
+        "pe_ratio": 12.684592,
+        "pb_ratio": 1.6405985,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": null,
+        "revenue_growth_yoy": null,
+        "roe": null,
+        "debt_equity_ratio": null,
+        "dividend_yield": 206.0,
+        "current_price": 87.27,
+        "rank": 5
+      }
+    ],
+    "best_value_pe": {
+      "ticker": "WFC",
+      "name": "Wells Fargo & Company",
+      "sector": "Financial Services",
+      "market_cap": 267062722560,
+      "revenue": null,
+      "net_income": null,
+      "ebitda": null,
+      "eps": 6.88,
+      "pe_ratio": 12.684592,
+      "pb_ratio": 1.6405985,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "roe": null,
+      "debt_equity_ratio": null,
+      "dividend_yield": 206.0,
+      "current_price": 87.27,
+      "rank": 5
+    },
+    "highest_margin": null,
+    "fastest_growth": null
+  },
+  "news": [],
+  "sentiment_analysis": {
+    "aggregate": {
+      "overall_sentiment": "neutral",
+      "average_confidence": 0.0,
+      "average_risk_score": 50.0,
+      "positive_count": 0,
+      "neutral_count": 0,
+      "negative_count": 0,
+      "total_articles": 0,
+      "key_events": []
+    },
+    "articles": []
+  },
+  "risk_assessment": {
+    "overall_risk_score": 46.85,
+    "risk_level": "Medium",
+    "dimensions": {
+      "liquidity": {
+        "score": 90.0,
+        "note": "Current ratio=0.00, Quick ratio=0.00"
+      },
+      "market": {
+        "score": 24.31,
+        "note": "Beta=0.98, 52-week range 28.6%"
+      },
+      "sector": {
+        "score": 60,
+        "note": "Sector=Financial Services"
+      },
+      "valuation": {
+        "score": 50.0,
+        "note": "PE=15.3 (fair)"
+      },
+      "debt": {
+        "score": 20.0,
+        "note": "D/E=0.00, Interest coverage=0.0"
+      },
+      "news_sentiment": {
+        "score": 50.0,
+        "note": "Sentiment=neutral, events=[]"
+      },
+      "macroeconomic": {
+        "score": 55.0,
+        "note": "Macro risk based on static baseline (update with live feed)"
+      },
+      "earnings": {
+        "score": 50.0,
+        "note": "EPS growth YoY=0.0%, earnings misses last 4Q=0"
+      }
+    },
+    "weights": {
+      "liquidity": 0.12,
+      "market": 0.15,
+      "sector": 0.08,
+      "valuation": 0.12,
+      "debt": 0.18,
+      "news_sentiment": 0.15,
+      "macroeconomic": 0.1,
+      "earnings": 0.1
+    }
+  },
+  "predictions": {
+    "short_term": {
+      "horizon": "1-4 weeks",
+      "outlook": "bullish",
+      "rationale": "Based on 4 bullish and 0 bearish technical signals; RSI=51.53",
+      "price_target": {
+        "low": 325.07,
+        "mid": 408.51,
+        "high": 491.95
+      },
+      "confidence": 0.85
+    },
+    "medium_term": {
+      "horizon": "3-6 months",
+      "outlook": "bullish",
+      "rationale": "Trend continuation expected unless macro environment changes.",
+      "price_target": {
+        "low": 291.69,
+        "mid": 416.85,
+        "high": 542.01
+      },
+      "confidence": 0.7224999999999999
+    },
+    "long_term": {
+      "horizon": "1-2 years",
+      "outlook": "bullish",
+      "rationale": "Long-term driven by fundamentals and earnings growth trajectory.",
+      "price_target": {
+        "low": 224.94,
+        "mid": 433.54,
+        "high": 642.14
+      },
+      "confidence": 0.595
+    },
+    "technical_analysis": {
+      "current_price": 356.20001220703125,
+      "sma20": 339.950830078125,
+      "sma50": 322.5168011474609,
+      "sma200": 308.2819233703613,
+      "ema12": 345.8391262466434,
+      "ema26": 337.5973185053585,
+      "macd": 8.241807741284902,
+      "rsi14": 51.53,
+      "momentum_20d": 8.7387,
+      "signals": [
+        "price_above_sma20",
+        "price_above_sma50",
+        "price_above_sma200",
+        "positive_macd"
+      ],
+      "bullish_signal_count": 4,
+      "bearish_signal_count": 0
+    }
+  },
+  "recommendation": {
+    "ticker": "JPM",
+    "recommendation": "Accumulate",
+    "confidence": 0.7377,
+    "risk_level": "medium",
+    "investment_horizon": "medium",
+    "composite_score": 56.29,
+    "score_breakdown": {
+      "valuation_score": 16.5,
+      "fundamental_score": 16.5,
+      "sentiment_score": 10.0,
+      "risk_inv_score": 13.29,
+      "total": 56.29
+    },
+    "reasoning": "Recommendation: Accumulate. Risk is assessed as Medium (score: 47/100). Market sentiment is neutral. ",
+    "supporting_evidence": {
+      "pe_ratio": 15.267896,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "overall_risk_score": 46.85,
+      "news_sentiment": "neutral",
+      "short_term_outlook": "bullish"
+    }
+  }
+}

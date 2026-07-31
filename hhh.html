@@ -1,0 +1,696 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>System Architecture Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0f4f8;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    padding: 32px 24px 48px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #57606a;
+    margin-bottom: 28px;
+  }
+
+  /* ── outer wrapper ── */
+  .diagram {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ── swimlane rows ── */
+  .lane {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .lane-label {
+    width: 92px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+  }
+  .lane-label span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #57606a;
+    writing-mode: horizontal-tb;
+    text-align: right;
+    line-height: 1.3;
+  }
+
+  .lane-body {
+    flex: 1;
+    border-left: 2px solid #d0d7de;
+    padding: 16px 16px 0 20px;
+    position: relative;
+  }
+
+  /* lane colour bands */
+  .lane-user    .lane-body { background: #eef6ff; border-color: #3b82d4; }
+  .lane-api     .lane-body { background: #f0fff4; border-color: #2da44e; }
+  .lane-pipeline .lane-body { background: #fffbf0; border-color: #d4a017; }
+  .lane-ai      .lane-body { background: #f5f0ff; border-color: #7c5cd8; }
+  .lane-data    .lane-body { background: #fff0f0; border-color: #cf222e; }
+  .lane-infra   .lane-body { background: #f0f8ff; border-color: #0969da; }
+
+  .lane-user    .lane-label span { color: #3b82d4; }
+  .lane-api     .lane-label span { color: #2da44e; }
+  .lane-pipeline .lane-label span { color: #d4a017; }
+  .lane-ai      .lane-label span { color: #7c5cd8; }
+  .lane-data    .lane-label span { color: #cf222e; }
+  .lane-infra   .lane-label span { color: #0969da; }
+
+  /* ── node boxes ── */
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    margin-bottom: 14px;
+  }
+
+  .node {
+    border-radius: 8px;
+    border: 1.5px solid;
+    padding: 8px 12px;
+    text-align: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .node-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .node-sub {
+    font-size: 8.5px;
+    color: #57606a;
+    margin-top: 2px;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+
+  /* colour variants */
+  .n-blue   { background:#dbeafe; border-color:#3b82d4; }
+  .n-blue   .node-title { color:#1d4ed8; }
+  .n-green  { background:#dcfce7; border-color:#2da44e; }
+  .n-green  .node-title { color:#15803d; }
+  .n-yellow { background:#fef9c3; border-color:#d4a017; }
+  .n-yellow .node-title { color:#92400e; }
+  .n-purple { background:#ede9fe; border-color:#7c5cd8; }
+  .n-purple .node-title { color:#5b21b6; }
+  .n-red    { background:#fee2e2; border-color:#cf222e; }
+  .n-red    .node-title { color:#991b1b; }
+  .n-gray   { background:#f6f8fa; border-color:#d0d7de; }
+  .n-gray   .node-title { color:#1f2328; }
+  .n-teal   { background:#ccfbf1; border-color:#0d9488; }
+  .n-teal   .node-title { color:#115e59; }
+  .n-orange { background:#fff7ed; border-color:#d1742f; }
+  .n-orange .node-title { color:#9a3412; }
+  .n-ibm    { background:#f0e6ff; border-color:#5b21b6; }
+  .n-ibm    .node-title { color:#4c1d95; }
+
+  /* step nodes (pipeline) */
+  .step-node {
+    border-radius: 8px;
+    border: 1.5px solid;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .step-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: white;
+  }
+  .step-text { text-align: left; }
+  .step-name { font-size: 10px; font-weight: 700; line-height: 1.2; }
+  .step-desc { font-size: 8px; color: #57606a; margin-top: 1px; }
+
+  /* ── arrows ── */
+  .arr {
+    font-size: 16px;
+    color: #57606a;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .arr-v {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 18px;
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    color: #57606a;
+  }
+  /* vertical connector between lanes */
+  .v-connector {
+    display: flex;
+    align-items: center;
+    padding: 4px 0 4px 112px;
+    gap: 6px;
+    position: relative;
+  }
+  .v-line {
+    width: 2px;
+    height: 20px;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .v-label {
+    font-size: 9px;
+    color: #57606a;
+    font-style: italic;
+  }
+
+  /* ── bidirectional arrows on connectors ── */
+  .conn-label {
+    font-size: 8.5px;
+    color: #57606a;
+    background: #f0f4f8;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid #d0d7de;
+    white-space: nowrap;
+  }
+
+  /* ── divider ── */
+  .lane-divider {
+    height: 6px;
+    background: #e5e7eb;
+    margin-left: 92px;
+    border-radius: 0;
+  }
+
+  /* ── pipeline grid (2 rows × 5/6 cols) ── */
+  .pipe-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .pipe-cell {
+    border-radius: 8px;
+    border: 1.5px solid;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .pipe-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+  }
+  .pipe-name {
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1f2328;
+  }
+  .pipe-detail {
+    font-size: 8px;
+    color: #57606a;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .pipe-tag {
+    font-size: 7.5px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-top: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  /* flow annotation arrows between pipe cells */
+  .pipe-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 0 8px;
+    flex-wrap: wrap;
+    padding: 0 4px;
+  }
+  .pf-arr { color: #d4a017; font-size: 13px; }
+
+  /* ── legend ── */
+  .legend {
+    max-width: 960px;
+    margin: 20px auto 0;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9.5px;
+    color: #57606a;
+  }
+  .leg-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid #d0d7de;
+    font-size: 11px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+
+<h1>Investment Analyst Agent — System Architecture</h1>
+<p class="subtitle">Sequential 11-step AI pipeline · IBM Granite 13B · FastAPI · React · SQLite/PostgreSQL</p>
+
+<div class="diagram">
+
+
+<div class="lane lane-user">
+  <div class="lane-label"><span>User<br />Frontend</span></div>
+  <div class="lane-body">
+    <div class="row">
+      
+      <div class="node n-blue" style="width:80px">
+        <div style="font-size:22px">👤</div>
+        <div class="node-title">User</div>
+        <div class="node-sub">Browser</div>
+      </div>
+      <div class="arr">→</div>
+      
+      <div class="node n-blue" style="width:90px">
+        <div class="node-title">Home Page</div>
+        <div class="node-sub">Pipeline overview</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="node n-blue" style="width:104px">
+        <div class="node-title">Dashboard Page</div>
+        <div class="node-sub">KPIs · Charts · Rec</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="node n-blue" style="width:104px">
+        <div class="node-title">Comparison Page</div>
+        <div class="node-sub">Peer table · Bar chart</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="node n-blue" style="width:96px">
+        <div class="node-title">News Page</div>
+        <div class="node-sub">Articles · Sentiment</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="node n-blue" style="width:96px">
+        <div class="node-title">Reports Page</div>
+        <div class="node-sub">HTML · PDF · JSON</div>
+      </div>
+    </div>
+    
+    <div class="row" style="margin-bottom:14px;flex-wrap:wrap;gap:6px">
+      <span style="font-size:8.5px;color:#57606a;font-weight:600">Stack:</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">React 18</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">Vite 5</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">TailwindCSS</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">Plotly.js</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">React Query v5</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">React Router v6</span>
+      <span class="node n-blue" style="padding:3px 8px;font-size:9px;font-weight:600">Axios</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="v-connector">
+  <div class="v-line" style="background:#3b82d4"></div>
+  <span class="conn-label">HTTP/JSON · axios · port 8000</span>
+</div>
+
+
+<div class="lane lane-api">
+  <div class="lane-label"><span>REST<br />API</span></div>
+  <div class="lane-body">
+    <div class="row">
+      <div class="node n-green" style="width:120px">
+        <div class="node-title">FastAPI 0.111</div>
+        <div class="node-sub">Uvicorn · port 8000<br />CORS · Pydantic</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="node n-green" style="width:88px">
+        <div class="node-title">POST /analyze</div>
+        <div class="node-sub">Trigger pipeline</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">|</div>
+      <div class="node n-green" style="width:88px">
+        <div class="node-title">GET /dashboard</div>
+        <div class="node-sub">Full UI payload</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">|</div>
+      <div class="node n-green" style="width:88px">
+        <div class="node-title">GET /news</div>
+        <div class="node-sub">Articles + sentiment</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">|</div>
+      <div class="node n-green" style="width:88px">
+        <div class="node-title">GET /ratios</div>
+        <div class="node-sub">KPIs · 20+ ratios</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">|</div>
+      <div class="node n-green" style="width:88px">
+        <div class="node-title">GET /comparison</div>
+        <div class="node-sub">Peer ranking</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">|</div>
+      <div class="node n-green" style="width:88px">
+        <div class="node-title">GET /report</div>
+        <div class="node-sub">HTML · PDF · JSON</div>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:14px;flex-wrap:wrap;gap:6px">
+      <span style="font-size:8.5px;color:#57606a;font-weight:600">Middleware:</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">CORS</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">In-memory cache dict</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">Global exception handler</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">Pydantic request validation</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">Swagger /docs</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">structlog JSON logging</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="v-connector">
+  <div class="v-line" style="background:#2da44e"></div>
+  <span class="conn-label">run_pipeline(ticker) · async · 15–60 s</span>
+</div>
+
+
+<div class="lane lane-pipeline">
+  <div class="lane-label"><span>11-Step<br />Pipeline</span></div>
+  <div class="lane-body">
+
+    
+    <div class="pipe-grid" style="grid-template-columns:repeat(6,1fr)">
+
+      <div class="pipe-cell" style="background:#dbeafe;border-color:#3b82d4">
+        <div class="pipe-num" style="background:#3b82d4">1</div>
+        <div class="pipe-name">Data Collector</div>
+        <div class="pipe-detail">yfinance · Finnhub<br />SEC EDGAR<br />Indian .NS/.BO</div>
+        <div class="pipe-tag" style="background:#dbeafe;color:#1d4ed8;border:1px solid #3b82d4">async</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#dcfce7;border-color:#2da44e">
+        <div class="pipe-num" style="background:#2da44e">2</div>
+        <div class="pipe-name">Validator</div>
+        <div class="pipe-detail">Missing fields<br />Neg prices<br />Currency check</div>
+        <div class="pipe-tag" style="background:#dcfce7;color:#15803d;border:1px solid #2da44e">sync</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#ede9fe;border-color:#7c5cd8">
+        <div class="pipe-num" style="background:#7c5cd8">3–4</div>
+        <div class="pipe-name">Ratio Agent</div>
+        <div class="pipe-detail">15 KPIs<br />20+ ratios<br />PE·ROE·D/E…</div>
+        <div class="pipe-tag" style="background:#ede9fe;color:#5b21b6;border:1px solid #7c5cd8">sync</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#fff7ed;border-color:#d1742f">
+        <div class="pipe-num" style="background:#d1742f">5</div>
+        <div class="pipe-name">Competitor Agent</div>
+        <div class="pipe-detail">4 peers parallel<br />mini-pipeline each<br />ranked by mktcap</div>
+        <div class="pipe-tag" style="background:#fff7ed;color:#9a3412;border:1px solid #d1742f">parallel</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#ccfbf1;border-color:#0d9488">
+        <div class="pipe-num" style="background:#0d9488">6</div>
+        <div class="pipe-name">News Agent</div>
+        <div class="pipe-detail">NewsAPI+Marketaux<br />RSS fallback<br />Jaccard dedup</div>
+        <div class="pipe-tag" style="background:#ccfbf1;color:#115e59;border:1px solid #0d9488">async</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#f5f0ff;border-color:#7c5cd8">
+        <div class="pipe-num" style="background:#7c5cd8">7</div>
+        <div class="pipe-name">Sentiment Agent</div>
+        <div class="pipe-detail">Granite primary<br />VADER fallback<br />12 event patterns</div>
+        <div class="pipe-tag" style="background:#f0e6ff;color:#4c1d95;border:1px solid #5b21b6">⬡ Granite</div>
+      </div>
+
+    </div>
+
+    
+    <div class="pipe-flow">
+      <span style="font-size:8.5px;color:#d4a017;font-weight:600">payload flows forward through each step ↓</span>
+    </div>
+
+    
+    <div class="pipe-grid" style="grid-template-columns:repeat(6,1fr);margin-bottom:14px">
+
+      <div class="pipe-cell" style="background:#fee2e2;border-color:#cf222e">
+        <div class="pipe-num" style="background:#cf222e">8</div>
+        <div class="pipe-name">Risk Agent</div>
+        <div class="pipe-detail">8 dimensions<br />liquidity·debt·macro<br />score 0–100</div>
+        <div class="pipe-tag" style="background:#fee2e2;color:#991b1b;border:1px solid #cf222e">8-dim</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#f5f0ff;border-color:#7c5cd8">
+        <div class="pipe-num" style="background:#7c5cd8">9</div>
+        <div class="pipe-name">Prediction Agent</div>
+        <div class="pipe-detail">SMA·EMA·RSI·MACD<br />ST/MT/LT outlook<br />price targets</div>
+        <div class="pipe-tag" style="background:#f0e6ff;color:#4c1d95;border:1px solid #5b21b6">⬡ Granite</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#fef9c3;border-color:#d4a017">
+        <div class="pipe-num" style="background:#d4a017">10</div>
+        <div class="pipe-name">Recommendation</div>
+        <div class="pipe-detail">Composite score<br />Strong Buy→Sell<br />confidence 0–1</div>
+        <div class="pipe-tag" style="background:#f0e6ff;color:#4c1d95;border:1px solid #5b21b6">⬡ Granite</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#fff7ed;border-color:#d1742f">
+        <div class="pipe-num" style="background:#d1742f">11</div>
+        <div class="pipe-name">Report Agent</div>
+        <div class="pipe-detail">Jinja2 HTML<br />Plotly charts<br />PDF · JSON</div>
+        <div class="pipe-tag" style="background:#f0e6ff;color:#4c1d95;border:1px solid #5b21b6">⬡ Granite</div>
+      </div>
+
+      <div class="pipe-cell" style="background:#f6f8fa;border-color:#d0d7de;grid-column:span 2">
+        <div class="pipe-num" style="background:#57606a">📦</div>
+        <div class="pipe-name">Pipeline Payload</div>
+        <div class="pipe-detail">Full enriched dict<br />cached in memory<br />persisted to SQLite</div>
+        <div class="pipe-tag" style="background:#f6f8fa;color:#57606a;border:1px solid #d0d7de">JSON response</div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div class="v-connector">
+  <div class="v-line" style="background:#7c5cd8"></div>
+  <span class="conn-label">watsonx.ai REST · ibm/granite-13b-instruct-v2 · T=0.05–0.2</span>
+</div>
+
+
+<div class="lane lane-ai">
+  <div class="lane-label"><span>IBM<br />AI</span></div>
+  <div class="lane-body">
+    <div class="row">
+      <div class="node n-ibm" style="width:136px">
+        <div class="node-title">IBM watsonx.ai</div>
+        <div class="node-sub">us-south.ml.cloud.ibm.com<br />Granite 13B Instruct v2</div>
+      </div>
+      <div class="arr">→</div>
+      <div class="node n-purple" style="width:120px">
+        <div class="node-title">Sentiment prompt</div>
+        <div class="node-sub">JSON: sentiment<br />confidence · events</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">+</div>
+      <div class="node n-purple" style="width:120px">
+        <div class="node-title">Prediction prompt</div>
+        <div class="node-sub">ST/MT/LT outlook<br />+ rationale JSON</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">+</div>
+      <div class="node n-purple" style="width:120px">
+        <div class="node-title">Rec. reasoning prompt</div>
+        <div class="node-sub">3–4 sentence<br />NL explanation</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">+</div>
+      <div class="node n-purple" style="width:116px">
+        <div class="node-title">Exec. summary prompt</div>
+        <div class="node-sub">4–5 sentence<br />report summary</div>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:14px;flex-wrap:wrap;gap:6px">
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">Fallback: VADER sentiment (vaderSentiment lib)</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">Fallback: Rule-based recommendation reasoning</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">IBM Langflow · port 7860</span>
+      <span class="node n-gray" style="padding:3px 8px;font-size:9px">IBM Orchestrate · weekday 06:00 UTC</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="v-connector">
+  <div class="v-line" style="background:#cf222e"></div>
+  <span class="conn-label">httpx async · yfinance · Finnhub API · SEC EDGAR · NewsAPI · Marketaux · RSS</span>
+</div>
+
+
+<div class="lane lane-data">
+  <div class="lane-label"><span>External<br />Data</span></div>
+  <div class="lane-body">
+    <div class="row">
+      <div class="node n-teal" style="width:96px">
+        <div class="node-title">yfinance</div>
+        <div class="node-sub">OHLCV 1yr<br />Financials<br />No API key</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-teal" style="width:96px">
+        <div class="node-title">Finnhub</div>
+        <div class="node-sub">Analyst ratings<br />Earnings surprises<br />Free tier</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-teal" style="width:96px">
+        <div class="node-title">SEC EDGAR</div>
+        <div class="node-sub">10-K · 10-Q<br />Recent filings<br />No API key</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-orange" style="width:96px">
+        <div class="node-title">NewsAPI</div>
+        <div class="node-sub">7-day search<br />Relevancy sort<br />Free tier</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-orange" style="width:96px">
+        <div class="node-title">Marketaux</div>
+        <div class="node-sub">Symbol-filtered<br />financial news<br />Free tier</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-gray" style="width:96px">
+        <div class="node-title">Yahoo RSS</div>
+        <div class="node-sub">Free fallback<br />feeds.finance<br />.yahoo.com</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-gray" style="width:96px">
+        <div class="node-title">Google News RSS</div>
+        <div class="node-sub">Free fallback<br />news.google.com<br />/rss/search</div>
+      </div>
+    </div>
+    <div style="margin-bottom:14px"></div>
+  </div>
+</div>
+
+
+<div class="v-connector">
+  <div class="v-line" style="background:#0969da"></div>
+  <span class="conn-label">SQLAlchemy 2.0 async · aiosqlite · 11 tables · WorkflowLog per run</span>
+</div>
+
+
+<div class="lane lane-infra">
+  <div class="lane-label"><span>Infra &amp;<br />Storage</span></div>
+  <div class="lane-body">
+    <div class="row">
+      <div class="node n-blue" style="width:112px">
+        <div class="node-title">SQLite (dev)</div>
+        <div class="node-sub">investment_agent.db<br />11 ORM tables</div>
+      </div>
+      <div class="arr" style="color:#d0d7de">→</div>
+      <div class="node n-blue" style="width:120px">
+        <div class="node-title">PostgreSQL (prod)</div>
+        <div class="node-sub">asyncpg driver<br />drop-in via DATABASE_URL</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-red" style="width:112px">
+        <div class="node-title">Redis</div>
+        <div class="node-sub">redis:7-alpine<br />port 6379 · cache</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-gray" style="width:112px">
+        <div class="node-title">reports/ dir</div>
+        <div class="node-sub">HTML · JSON · PDF<br />served via /report</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-green" style="width:100px">
+        <div class="node-title">Docker Compose</div>
+        <div class="node-sub">backend · frontend<br />redis · langflow</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-green" style="width:108px">
+        <div class="node-title">GitHub Actions CI</div>
+        <div class="node-sub">pytest · ruff · mypy<br />docker build · audit</div>
+      </div>
+      <div class="arr">|</div>
+      <div class="node n-gray" style="width:108px">
+        <div class="node-title">Pydantic-Settings</div>
+        <div class="node-sub">.env config<br />lru_cache singleton</div>
+      </div>
+    </div>
+    <div style="margin-bottom:14px"></div>
+  </div>
+</div>
+
+</div>
+
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:#3b82d4"></div>Frontend / User</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#2da44e"></div>REST API (FastAPI)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#d4a017"></div>Pipeline Steps</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#7c5cd8"></div>IBM Granite (LLM)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#0d9488"></div>Data Collection (async)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#d1742f"></div>Parallel / Async steps</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#cf222e"></div>External APIs</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#0969da"></div>Infrastructure / Storage</div>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</body>
+</html>

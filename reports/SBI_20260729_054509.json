@@ -1,0 +1,261 @@
+{
+  "ticker": "SBI",
+  "timestamp": "2026-07-29T05:45:01.929528",
+  "analyst_ratings": [],
+  "earnings_history": [],
+  "sec_filings": [],
+  "_run_id": "5908553f-9c5",
+  "validation_report": {
+    "ticker": "SBI",
+    "is_valid": true,
+    "issue_count": 9,
+    "issues": [
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Total Revenue",
+        "field": "income_statement.Total Revenue"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Net Income",
+        "field": "income_statement.Net Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Gross Profit",
+        "field": "income_statement.Gross Profit"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Income statement missing key: Operating Income",
+        "field": "income_statement.Operating Income"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Assets",
+        "field": "balance_sheet.Total Assets"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Liabilities Net Minority Interest",
+        "field": "balance_sheet.Total Liabilities Net Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Balance sheet missing key: Total Equity Gross Minority Interest",
+        "field": "balance_sheet.Total Equity Gross Minority Interest"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Free Cash Flow",
+        "field": "cash_flow.Free Cash Flow"
+      },
+      {
+        "severity": "warning",
+        "category": "missing_field",
+        "message": "Cash flow missing key: Operating Cash Flow",
+        "field": "cash_flow.Operating Cash Flow"
+      }
+    ],
+    "missing_fields": [],
+    "warnings": [],
+    "timestamp": "2026-07-29T05:45:01.929528"
+  },
+  "kpis": {
+    "revenue": null,
+    "net_income": null,
+    "gross_profit": null,
+    "operating_income": null,
+    "ebitda": null,
+    "interest_expense": null,
+    "total_assets": null,
+    "total_liabilities": null,
+    "total_equity": null,
+    "current_assets": null,
+    "current_liabilities": null,
+    "total_debt": 49868480,
+    "cash": 1,
+    "inventory": null,
+    "book_value_per_share": 8.554,
+    "free_cash_flow": 904115,
+    "operating_cash_flow": null,
+    "eps": 0.11,
+    "pe_ratio": 69.545456,
+    "peg_ratio": null,
+    "pb_ratio": 0.89431846,
+    "dividend_yield": 6.55,
+    "market_cap": 107729720,
+    "shares_outstanding": 14082315
+  },
+  "ratios": {
+    "current_ratio": null,
+    "quick_ratio": null,
+    "debt_equity_ratio": null,
+    "interest_coverage": null,
+    "gross_margin": null,
+    "operating_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "roa": null,
+    "free_cash_flow_margin": null,
+    "revenue_growth_yoy": null,
+    "eps_growth_yoy": null,
+    "pe_ratio": 69.545456,
+    "pb_ratio": 0.89431846,
+    "peg_ratio": null,
+    "ps_ratio": null,
+    "ev_ebitda": null,
+    "dividend_yield": 655.0,
+    "payout_ratio": 458.18
+  },
+  "competitor_analysis": {
+    "peers": [],
+    "comparison_table": [],
+    "ranked": []
+  },
+  "news": [],
+  "sentiment_analysis": {
+    "aggregate": {
+      "overall_sentiment": "neutral",
+      "average_confidence": 0.0,
+      "average_risk_score": 50.0,
+      "positive_count": 0,
+      "neutral_count": 0,
+      "negative_count": 0,
+      "total_articles": 0,
+      "key_events": []
+    },
+    "articles": []
+  },
+  "risk_assessment": {
+    "overall_risk_score": 47.2,
+    "risk_level": "Medium",
+    "dimensions": {
+      "liquidity": {
+        "score": 90.0,
+        "note": "Current ratio=0.00, Quick ratio=0.00"
+      },
+      "market": {
+        "score": 2.66,
+        "note": "Beta=0.39, 52-week range 6.7%"
+      },
+      "sector": {
+        "score": 60,
+        "note": "Sector=Financial Services"
+      },
+      "valuation": {
+        "score": 80.0,
+        "note": "PE=69.5 (high)"
+      },
+      "debt": {
+        "score": 20.0,
+        "note": "D/E=0.00, Interest coverage=0.0"
+      },
+      "news_sentiment": {
+        "score": 50.0,
+        "note": "Sentiment=neutral, events=[]"
+      },
+      "macroeconomic": {
+        "score": 55.0,
+        "note": "Macro risk based on static baseline (update with live feed)"
+      },
+      "earnings": {
+        "score": 50.0,
+        "note": "EPS growth YoY=0.0%, earnings misses last 4Q=0"
+      }
+    },
+    "weights": {
+      "liquidity": 0.12,
+      "market": 0.15,
+      "sector": 0.08,
+      "valuation": 0.12,
+      "debt": 0.18,
+      "news_sentiment": 0.15,
+      "macroeconomic": 0.1,
+      "earnings": 0.1
+    }
+  },
+  "predictions": {
+    "short_term": {
+      "horizon": "1-4 weeks",
+      "outlook": "neutral",
+      "rationale": "Based on 1 bullish and 0 bearish technical signals; RSI=46.35",
+      "price_target": {
+        "low": 6.0,
+        "mid": 7.8,
+        "high": 9.61
+      },
+      "confidence": 0.6
+    },
+    "medium_term": {
+      "horizon": "3-6 months",
+      "outlook": "neutral",
+      "rationale": "Trend continuation expected unless macro environment changes.",
+      "price_target": {
+        "low": 5.09,
+        "mid": 7.8,
+        "high": 10.51
+      },
+      "confidence": 0.51
+    },
+    "long_term": {
+      "horizon": "1-2 years",
+      "outlook": "neutral",
+      "rationale": "Long-term driven by fundamentals and earnings growth trajectory.",
+      "price_target": {
+        "low": 3.29,
+        "mid": 7.8,
+        "high": 12.32
+      },
+      "confidence": 0.42
+    },
+    "technical_analysis": {
+      "current_price": 7.650000095367432,
+      "sma20": 7.763884353637695,
+      "sma50": 7.728422613143921,
+      "sma200": 7.590350761413574,
+      "ema12": 7.732995845651098,
+      "ema26": 7.744955785261099,
+      "macd": -0.011959939610000525,
+      "rsi14": 46.35,
+      "momentum_20d": -2.0154,
+      "signals": [
+        "price_above_sma200"
+      ],
+      "bullish_signal_count": 1,
+      "bearish_signal_count": 0
+    }
+  },
+  "recommendation": {
+    "ticker": "SBI",
+    "recommendation": "Hold",
+    "confidence": 0.6952,
+    "risk_level": "medium",
+    "investment_horizon": "medium",
+    "composite_score": 49.2,
+    "score_breakdown": {
+      "valuation_score": 9.5,
+      "fundamental_score": 16.5,
+      "sentiment_score": 10.0,
+      "risk_inv_score": 13.2,
+      "total": 49.2
+    },
+    "reasoning": "Recommendation: Hold. Risk is assessed as Medium (score: 47/100). Market sentiment is neutral. ",
+    "supporting_evidence": {
+      "pe_ratio": 69.545456,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "overall_risk_score": 47.2,
+      "news_sentiment": "neutral",
+      "short_term_outlook": "neutral"
+    }
+  }
+}

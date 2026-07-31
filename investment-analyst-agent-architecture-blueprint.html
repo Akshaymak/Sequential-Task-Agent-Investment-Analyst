@@ -1,0 +1,1021 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Investment Analyst Agent — Architecture Blueprint</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    padding: 40px 32px 60px;
+    min-height: 100vh;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #e6edf3;
+  }
+  .page-header p {
+    font-size: 12px;
+    color: #7d8590;
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+  }
+  .badge-blue   { background: #1c3a5e; color: #58a6ff; border: 1px solid #1f6feb; }
+  .badge-purple { background: #2d1f47; color: #bc8cff; border: 1px solid #6e40c9; }
+  .badge-green  { background: #0f2a1e; color: #3fb950; border: 1px solid #238636; }
+  .badge-orange { background: #3d1f00; color: #ffa657; border: 1px solid #d1742f; }
+
+  /* ── Layout columns ── */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr 180px;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ── Section labels ── */
+  .section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #7d8590;
+    margin-bottom: 8px;
+    padding-left: 2px;
+  }
+
+  /* ── Column panels ── */
+  .col-left, .col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  /* ── Central pipeline column ── */
+  .col-center {
+    border-left: 1px solid #21262d;
+    border-right: 1px solid #21262d;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  /* ── Tier boxes ── */
+  .tier {
+    border-radius: 10px;
+    border: 1px solid #21262d;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .tier-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #21262d;
+  }
+  .tier-user    { background: #161b22; border-color: #30363d; }
+  .tier-user .tier-label    { color: #7d8590; }
+  .tier-frontend{ background: #0d2039; border-color: #1f6feb33; }
+  .tier-frontend .tier-label{ color: #58a6ff; }
+  .tier-api     { background: #161b22; border-color: #30363d; }
+  .tier-api .tier-label     { color: #7d8590; }
+  .tier-pipeline{ background: #0d1f0d; border-color: #23863633; }
+  .tier-pipeline .tier-label{ color: #3fb950; }
+  .tier-db      { background: #1c1407; border-color: #d1742f33; }
+  .tier-db .tier-label      { color: #ffa657; }
+
+  /* ── Chip / pill components ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .chip-blue   { background: #1c3a5e; color: #79c0ff; border: 1px solid #1f6feb55; }
+  .chip-green  { background: #0f2a1e; color: #56d364; border: 1px solid #23863655; }
+  .chip-purple { background: #2d1f47; color: #d2a8ff; border: 1px solid #6e40c955; }
+  .chip-orange { background: #3d1f00; color: #ffa657; border: 1px solid #d1742f55; }
+  .chip-gray   { background: #21262d; color: #8b949e; border: 1px solid #30363d; }
+  .chip-teal   { background: #072e2e; color: #39d0d0; border: 1px solid #1f7c7c55; }
+  .chip-red    { background: #2d0f0f; color: #ff7b72; border: 1px solid #cf222e55; }
+
+  /* ── Pipeline steps ── */
+  .pipeline-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+  .step-connector {
+    width: 2px;
+    height: 12px;
+    background: linear-gradient(to bottom, #238636, #1f6feb);
+    margin-left: 17px;
+    flex-shrink: 0;
+  }
+  .step-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 8px 12px;
+    flex: 1;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-info { flex: 1; }
+  .step-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e6edf3;
+    line-height: 1.2;
+  }
+  .step-desc {
+    font-size: 9.5px;
+    color: #7d8590;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .step-tag {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Step color themes */
+  .s1 .step-num { background: #1c3a5e; color: #58a6ff; }
+  .s1 .step-box { border-color: #1f6feb44; }
+  .s2 .step-num { background: #0f2a1e; color: #3fb950; }
+  .s2 .step-box { border-color: #23863644; }
+  .s3 .step-num { background: #2d1f47; color: #bc8cff; }
+  .s3 .step-box { border-color: #6e40c944; }
+  .s4 .step-num { background: #3d1f00; color: #ffa657; }
+  .s4 .step-box { border-color: #d1742f44; }
+  .s5 .step-num { background: #072e2e; color: #39d0d0; }
+  .s5 .step-box { border-color: #1f7c7c44; }
+  .s6 .step-num { background: #2d1f47; color: #d2a8ff; }
+  .s6 .step-box { border-color: #6e40c944; }
+  .s7 .step-num { background: #2d0f0f; color: #ff7b72; }
+  .s7 .step-box { border-color: #cf222e44; }
+  .s8 .step-num { background: #0f2a1e; color: #56d364; }
+  .s8 .step-box { border-color: #23863644; }
+  .s9 .step-num { background: #1c3a5e; color: #79c0ff; }
+  .s9 .step-box { border-color: #1f6feb44; }
+  .s10 .step-num { background: #3d1f00; color: #ffa657; }
+  .s10 .step-box { border-color: #d1742f44; }
+
+  .tag-collect  { background: #1c3a5e; color: #79c0ff; }
+  .tag-validate { background: #0f2a1e; color: #56d364; }
+  .tag-compute  { background: #2d1f47; color: #d2a8ff; }
+  .tag-async    { background: #3d1f00; color: #ffa657; }
+  .tag-nlp      { background: #072e2e; color: #39d0d0; }
+  .tag-granite  { background: #1f0e35; color: #bc8cff; border: 1px solid #6e40c9; }
+  .tag-risk     { background: #2d0f0f; color: #ff7b72; }
+  .tag-report   { background: #1a1207; color: #e3b341; }
+
+  /* ── Side cards ── */
+  .side-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .side-card-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #7d8590;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #21262d;
+  }
+  .side-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+  .side-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .side-item-name {
+    font-size: 10px;
+    font-weight: 600;
+    color: #e6edf3;
+    line-height: 1.2;
+  }
+  .side-item-sub {
+    font-size: 9px;
+    color: #7d8590;
+    margin-top: 1px;
+    line-height: 1.3;
+  }
+
+  /* ── IBM Granite highlight box ── */
+  .granite-box {
+    background: linear-gradient(135deg, #1f0e35 0%, #0d1117 100%);
+    border: 1px solid #6e40c9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .granite-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #6e40c9, #1f6feb, #6e40c9);
+  }
+  .granite-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .granite-icon {
+    width: 28px;
+    height: 28px;
+    background: #6e40c9;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .granite-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #d2a8ff;
+  }
+  .granite-sub {
+    font-size: 9.5px;
+    color: #8b949e;
+    margin-top: 1px;
+  }
+  .granite-uses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .granite-use {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 8px;
+    background: #2d1f47;
+    color: #d2a8ff;
+    border: 1px solid #6e40c955;
+    border-radius: 5px;
+  }
+
+  /* ── Flow arrows ── */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .flow-label {
+    font-size: 9px;
+    color: #7d8590;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Data flow arrow SVG inline ── */
+  .arrow-down {
+    display: block;
+    margin: 4px auto;
+  }
+
+  /* ── Tech stack row ── */
+  .tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* ── DB schema mini-table ── */
+  .db-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .db-item {
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 9.5px;
+    color: #8b949e;
+  }
+  .db-item span { color: #ffa657; font-weight: 600; }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: #21262d;
+    margin: 18px 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #21262d;
+    font-size: 11px;
+    color: #484f58;
+  }
+</style>
+</head>
+<body>
+
+
+<div class="page-header">
+  <h1>Investment Analyst Agent — System Architecture</h1>
+  <p>Sequential Task Pipeline · IBM Granite 13B · FastAPI · React · SQLite</p>
+  <div class="badge-row">
+    <span class="badge badge-blue">FastAPI 0.111</span>
+    <span class="badge badge-blue">Python 3.11</span>
+    <span class="badge badge-purple">IBM Granite 13B</span>
+    <span class="badge badge-green">React 18 · Vite</span>
+    <span class="badge badge-orange">SQLite · SQLAlchemy</span>
+    <span class="badge badge-green">TailwindCSS · Plotly</span>
+  </div>
+</div>
+
+
+<div class="arch-grid">
+
+  
+  <div class="col-left">
+    <div class="section-label">Data Sources</div>
+
+    <div class="side-card">
+      <div class="side-card-title">Market Data</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#58a6ff"></div>
+        <div>
+          <div class="side-item-name">yfinance</div>
+          <div class="side-item-sub">OHLCV · Financials<br />Balance Sheet · Info</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#3fb950"></div>
+        <div>
+          <div class="side-item-name">Finnhub</div>
+          <div class="side-item-sub">Analyst Ratings<br />Earnings Surprises</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ffa657"></div>
+        <div>
+          <div class="side-item-name">SEC EDGAR</div>
+          <div class="side-item-sub">10-K · 10-Q Filings<br />No API key needed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">News Sources</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#39d0d0"></div>
+        <div>
+          <div class="side-item-name">NewsAPI</div>
+          <div class="side-item-sub">7-day article search<br />Relevancy sorted</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#d2a8ff"></div>
+        <div>
+          <div class="side-item-name">Marketaux</div>
+          <div class="side-item-sub">Symbol-filtered<br />financial news</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#8b949e"></div>
+        <div>
+          <div class="side-item-name">RSS Fallback</div>
+          <div class="side-item-sub">Yahoo Finance RSS<br />Google News RSS</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">Peer Group Registry</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ffa657"></div>
+        <div>
+          <div class="side-item-name">40+ tickers mapped</div>
+          <div class="side-item-sub">US · Indian NSE/BSE<br />Tech · Finance · Pharma</div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="side-card" style="border-color:#6e40c955;background:#1a0d2e">
+      <div class="side-card-title" style="color:#d2a8ff">IBM Services</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#d2a8ff"></div>
+        <div>
+          <div class="side-item-name" style="color:#d2a8ff">watsonx.ai</div>
+          <div class="side-item-sub">Granite 13B Instruct<br />us-south endpoint</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#bc8cff"></div>
+        <div>
+          <div class="side-item-name" style="color:#bc8cff">Langflow</div>
+          <div class="side-item-sub">Self-hosted · port 7860<br />Pipeline orchestration</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#8957e5"></div>
+        <div>
+          <div class="side-item-name" style="color:#8957e5">Orchestrate</div>
+          <div class="side-item-sub">Scheduled workflows<br />Weekdays 06:00 UTC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="col-center">
+
+    
+    <div class="tier tier-user">
+      <div class="tier-label">User Interface</div>
+      <div class="chips">
+        <span class="chip chip-blue">React 18</span>
+        <span class="chip chip-blue">Vite 5</span>
+        <span class="chip chip-blue">TailwindCSS</span>
+        <span class="chip chip-blue">Plotly.js CDN</span>
+        <span class="chip chip-blue">React Query v5</span>
+        <span class="chip chip-blue">React Router v6</span>
+      </div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px">
+        <div style="background:#0d2039;border:1px solid #1f6feb33;border-radius:6px;padding:6px 4px;text-align:center">
+          <div style="font-size:9.5px;font-weight:700;color:#79c0ff">Home</div>
+          <div style="font-size:8.5px;color:#7d8590;margin-top:2px">Pipeline overview</div>
+        </div>
+        <div style="background:#0d2039;border:1px solid #1f6feb33;border-radius:6px;padding:6px 4px;text-align:center">
+          <div style="font-size:9.5px;font-weight:700;color:#79c0ff">Dashboard</div>
+          <div style="font-size:8.5px;color:#7d8590;margin-top:2px">KPIs · Charts</div>
+        </div>
+        <div style="background:#0d2039;border:1px solid #1f6feb33;border-radius:6px;padding:6px 4px;text-align:center">
+          <div style="font-size:9.5px;font-weight:700;color:#79c0ff">Comparison</div>
+          <div style="font-size:8.5px;color:#7d8590;margin-top:2px">Peer table</div>
+        </div>
+        <div style="background:#0d2039;border:1px solid #1f6feb33;border-radius:6px;padding:6px 4px;text-align:center">
+          <div style="font-size:9.5px;font-weight:700;color:#79c0ff">News</div>
+          <div style="font-size:8.5px;color:#7d8590;margin-top:2px">Sentiment</div>
+        </div>
+        <div style="background:#0d2039;border:1px solid #1f6feb33;border-radius:6px;padding:6px 4px;text-align:center">
+          <div style="font-size:9.5px;font-weight:700;color:#79c0ff">Reports</div>
+          <div style="font-size:8.5px;color:#7d8590;margin-top:2px">HTML · PDF · JSON</div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="arrow-down" width="20" height="18">
+      <line x1="10" y1="0" x2="10" y2="12" stroke="#30363d" stroke-width="2"></line>
+      <polygon points="10,18 5,9 15,9" fill="#30363d"></polygon>
+    </svg>
+
+    
+    <div class="tier tier-api">
+      <div class="tier-label">REST API Layer — FastAPI 0.111 · Uvicorn · port 8000</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#ffa657;font-weight:700">POST</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/analyze</div>
+          <div style="font-size:8.5px;color:#7d8590">Trigger pipeline</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/dashboard</div>
+          <div style="font-size:8.5px;color:#7d8590">Full UI payload</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/history</div>
+          <div style="font-size:8.5px;color:#7d8590">OHLCV data</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/news</div>
+          <div style="font-size:8.5px;color:#7d8590">Articles + sentiment</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/ratios</div>
+          <div style="font-size:8.5px;color:#7d8590">KPIs + 20 ratios</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/comparison</div>
+          <div style="font-size:8.5px;color:#7d8590">Peer ranking</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/recommendation</div>
+          <div style="font-size:8.5px;color:#7d8590">Final rec + score</div>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:5px 7px">
+          <div style="font-size:9px;color:#3fb950;font-weight:700">GET</div>
+          <div style="font-size:9.5px;color:#e6edf3;font-weight:600">/report</div>
+          <div style="font-size:8.5px;color:#7d8590">HTML · PDF · JSON</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        <span class="chip chip-gray">CORS Middleware</span>
+        <span class="chip chip-gray">In-memory cache</span>
+        <span class="chip chip-gray">Global exc handler</span>
+        <span class="chip chip-gray">Pydantic validation</span>
+        <span class="chip chip-gray">Swagger /docs</span>
+      </div>
+    </div>
+
+    <svg class="arrow-down" width="20" height="18">
+      <line x1="10" y1="0" x2="10" y2="12" stroke="#238636" stroke-width="2"></line>
+      <polygon points="10,18 5,9 15,9" fill="#238636"></polygon>
+    </svg>
+
+    
+    <div class="tier tier-pipeline">
+      <div class="tier-label">Sequential Task Pipeline — backend/pipeline.py</div>
+
+      <div class="pipeline-steps">
+
+        <div class="step-row s1">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <div class="step-info">
+              <div class="step-name">DataCollectorAgent</div>
+              <div class="step-desc">yfinance OHLCV · income / balance / cashflow · Finnhub ratings · SEC filings · Indian exchange auto-detect</div>
+            </div>
+            <span class="step-tag tag-collect">async</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s2">
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <div class="step-info">
+              <div class="step-name">DataValidationAgent</div>
+              <div class="step-desc">Missing fields · duplicate dates · negative prices · currency mismatch · market cap sanity</div>
+            </div>
+            <span class="step-tag tag-validate">sync</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s3">
+          <div class="step-box">
+            <div class="step-num">3–4</div>
+            <div class="step-info">
+              <div class="step-name">FinancialRatioAgent</div>
+              <div class="step-desc">15 KPIs extracted · 20+ ratios computed (liquidity, leverage, profitability, valuation, growth, dividend)</div>
+            </div>
+            <span class="step-tag tag-compute">sync</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s4">
+          <div class="step-box">
+            <div class="step-num">5</div>
+            <div class="step-info">
+              <div class="step-name">CompetitorAgent</div>
+              <div class="step-desc">4 peers fetched in parallel · mini-pipeline per peer · ranked by market cap · best PE / margin / growth</div>
+            </div>
+            <span class="step-tag tag-async">parallel</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s5">
+          <div class="step-box">
+            <div class="step-num">6</div>
+            <div class="step-info">
+              <div class="step-name">NewsAgent</div>
+              <div class="step-desc">NewsAPI + Marketaux · Jaccard dedup · RSS fallback (Yahoo + Google) · relevance ranked</div>
+            </div>
+            <span class="step-tag tag-async">async</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s6">
+          <div class="step-box">
+            <div class="step-num">7</div>
+            <div class="step-info">
+              <div class="step-name">SentimentAgent</div>
+              <div class="step-desc">Granite primary · VADER fallback · 12 event patterns · aggregate pos/neu/neg + risk score</div>
+            </div>
+            <span class="step-tag tag-granite">Granite</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s7">
+          <div class="step-box">
+            <div class="step-num">8</div>
+            <div class="step-info">
+              <div class="step-name">RiskAgent</div>
+              <div class="step-desc">8 dimensions: liquidity · market · sector · valuation · debt · sentiment · macro · earnings · weighted 0–100</div>
+            </div>
+            <span class="step-tag tag-risk">8-dim</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s8">
+          <div class="step-box">
+            <div class="step-num">9</div>
+            <div class="step-info">
+              <div class="step-name">PredictionAgent</div>
+              <div class="step-desc">SMA/EMA/RSI/MACD · Granite outlook · short / medium / long-term price targets + confidence</div>
+            </div>
+            <span class="step-tag tag-granite">Granite</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s9">
+          <div class="step-box">
+            <div class="step-num">10</div>
+            <div class="step-info">
+              <div class="step-name">RecommendationAgent</div>
+              <div class="step-desc">Composite score (valuation + fundamentals + sentiment + risk) → Strong Buy … Strong Sell · Granite reasoning</div>
+            </div>
+            <span class="step-tag tag-granite">Granite</span>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <div class="step-row s10">
+          <div class="step-box">
+            <div class="step-num">11</div>
+            <div class="step-info">
+              <div class="step-name">ReportAgent</div>
+              <div class="step-desc">Jinja2 HTML · Plotly charts embedded · JSON export · browser print-to-PDF · Granite exec summary</div>
+            </div>
+            <span class="step-tag tag-report">HTML+PDF</span>
+          </div>
+        </div>
+
+      </div>
+
+      
+      <div class="granite-box">
+        <div class="granite-header">
+          <div class="granite-icon">⬡</div>
+          <div>
+            <div class="granite-title">IBM Granite 13B Instruct v2</div>
+            <div class="granite-sub">ibm/granite-13b-instruct-v2 · us-south.ml.cloud.ibm.com</div>
+          </div>
+        </div>
+        <div class="granite-uses">
+          <span class="granite-use">Sentiment Classification</span>
+          <span class="granite-use">Price Prediction</span>
+          <span class="granite-use">Recommendation Reasoning</span>
+          <span class="granite-use">Executive Summary</span>
+          <span class="granite-use">T=0.05–0.2 · max 512 tokens</span>
+          <span class="granite-use">VADER fallback (no key)</span>
+        </div>
+      </div>
+
+    </div>
+
+    <svg class="arrow-down" width="20" height="18">
+      <line x1="10" y1="0" x2="10" y2="12" stroke="#d1742f" stroke-width="2"></line>
+      <polygon points="10,18 5,9 15,9" fill="#d1742f"></polygon>
+    </svg>
+
+    
+    <div class="tier tier-db">
+      <div class="tier-label">Persistence — SQLite (dev) · PostgreSQL (prod) · Async SQLAlchemy 2.0</div>
+      <div class="db-grid">
+        <div class="db-item"><span>companies</span> — master data</div>
+        <div class="db-item"><span>stock_prices</span> — OHLCV TS</div>
+        <div class="db-item"><span>financial_statements</span> — IS/BS/CF</div>
+        <div class="db-item"><span>ratios</span> — computed ratios</div>
+        <div class="db-item"><span>news_articles</span> — raw items</div>
+        <div class="db-item"><span>sentiment_results</span> — Granite out</div>
+        <div class="db-item"><span>competitors</span> — peer mapping</div>
+        <div class="db-item"><span>recommendations</span> — final rec</div>
+        <div class="db-item"><span>predictions</span> — price targets</div>
+        <div class="db-item"><span>reports</span> — file metadata</div>
+        <div class="db-item" style="grid-column:span 2"><span>workflow_logs</span> — step timing · status · errors per run_id</div>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="col-right">
+    <div class="section-label">Infrastructure</div>
+
+    <div class="side-card">
+      <div class="side-card-title">Docker Compose</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#58a6ff"></div>
+        <div>
+          <div class="side-item-name">backend</div>
+          <div class="side-item-sub">python:3.11-slim<br />port 8000 · 2 workers</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#3fb950"></div>
+        <div>
+          <div class="side-item-name">frontend</div>
+          <div class="side-item-sub">nginx:alpine<br />port 3000 → 80</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ff7b72"></div>
+        <div>
+          <div class="side-item-name">redis</div>
+          <div class="side-item-sub">redis:7-alpine<br />port 6379 · caching</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#bc8cff"></div>
+        <div>
+          <div class="side-item-name">langflow</div>
+          <div class="side-item-sub">logspace/langflow<br />port 7860</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">CI/CD — GitHub Actions</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#3fb950"></div>
+        <div>
+          <div class="side-item-name">backend-tests</div>
+          <div class="side-item-sub">pytest · py3.11+3.12<br />ruff lint · mypy</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#58a6ff"></div>
+        <div>
+          <div class="side-item-name">frontend-build</div>
+          <div class="side-item-sub">node 20 · npm ci<br />vite build</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ffa657"></div>
+        <div>
+          <div class="side-item-name">docker-build</div>
+          <div class="side-item-sub">backend + frontend<br />image smoke test</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ff7b72"></div>
+        <div>
+          <div class="side-item-name">security</div>
+          <div class="side-item-sub">pip-audit scan<br />dependency CVEs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">Reports Output</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#e3b341"></div>
+        <div>
+          <div class="side-item-name">HTML</div>
+          <div class="side-item-sub">Jinja2 · embedded<br />Plotly charts · CDN</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ff7b72"></div>
+        <div>
+          <div class="side-item-name">PDF</div>
+          <div class="side-item-sub">wkhtmltopdf OR<br />browser print dialog</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#3fb950"></div>
+        <div>
+          <div class="side-item-name">JSON</div>
+          <div class="side-item-sub">Full payload minus<br />raw price history</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">Test Coverage — 35 tests</div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-top:2px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">ratio_agent</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:95%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">95%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">validator</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:91%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">91%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">sentiment</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:88%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">88%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">news_agent</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:84%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">84%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">risk_agent</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:84%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">84%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">prediction</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:84%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">84%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">config</div>
+          <div style="flex:1;height:5px;background:#21262d;border-radius:3px">
+            <div style="width:100%;height:100%;background:#3fb950;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#3fb950;width:28px">100%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+          <div style="font-size:9px;color:#8b949e;width:82px;flex-shrink:0">overall</div>
+          <div style="flex:1;height:7px;background:#21262d;border-radius:3px">
+            <div style="width:59%;height:100%;background:#1f6feb;border-radius:3px"></div>
+          </div>
+          <div style="font-size:9px;color:#58a6ff;width:28px">59%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">Resilience Patterns</div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#ffa657"></div>
+        <div>
+          <div class="side-item-name">Tenacity retry</div>
+          <div class="side-item-sub">3 attempts · exp backoff<br />2–10 s wait</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#58a6ff"></div>
+        <div>
+          <div class="side-item-name">Granite → VADER</div>
+          <div class="side-item-sub">LLM fallback chain<br />always produces output</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#3fb950"></div>
+        <div>
+          <div class="side-item-name">RSS fallback</div>
+          <div class="side-item-sub">News without API keys<br />Yahoo + Google RSS</div>
+        </div>
+      </div>
+      <div class="side-item">
+        <div class="side-dot" style="background:#bc8cff"></div>
+        <div>
+          <div class="side-item-name">Indian ticker detect</div>
+          <div class="side-item-sub">Auto-append .NS / .BO<br />on missing price data</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div style="max-width:1100px;margin:24px auto 0">
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 20px">
+    <div class="section-label" style="margin-bottom:12px">End-to-End Request Flow</div>
+    <div style="display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center">
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#0d2039;border:1px solid #1f6feb44;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#79c0ff">Browser</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">POST /analyze</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;padding:0 2px">→</div>
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#161b22;border:1px solid #30363d;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#e6edf3">FastAPI</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">Validates request</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;padding:0 2px">→</div>
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#0d1f0d;border:1px solid #23863644;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#3fb950">Pipeline</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">11 steps · 15–60 s</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;padding:0 2px">→</div>
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#1f0e35;border:1px solid #6e40c9;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#d2a8ff">Granite</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">Sentiment · Predict · Rec</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;padding:0 2px">→</div>
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#1c1407;border:1px solid #d1742f33;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#ffa657">SQLite</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">Workflow logs</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;padding:0 2px">→</div>
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#161b22;border:1px solid #30363d;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#e6edf3">Cache</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">In-memory dict</div>
+      </div>
+      <div style="color:#30363d;font-size:16px;padding:0 2px">→</div>
+      <div style="text-align:center;padding:0 8px">
+        <div style="background:#0d2039;border:1px solid #1f6feb44;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:700;color:#79c0ff">Dashboard</div>
+        <div style="font-size:8.5px;color:#7d8590;margin-top:3px">React + Plotly</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Made with IBM Bob</footer>
+
+</body>
+</html>

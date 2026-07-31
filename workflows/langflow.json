@@ -1,0 +1,209 @@
+{
+  "id": "investment-analyst-pipeline",
+  "name": "Investment Analyst – Sequential Task Pipeline",
+  "description": "IBM Langflow workflow: 11 sequential nodes for full investment analysis",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "node_input",
+      "type": "TextInput",
+      "label": "User Input",
+      "description": "Accepts a ticker symbol or natural-language query (e.g. 'Analyze Apple')",
+      "position": { "x": 100, "y": 100 },
+      "data": {
+        "input_key": "ticker",
+        "placeholder": "e.g. AAPL"
+      }
+    },
+    {
+      "id": "node_data_collector",
+      "type": "PythonFunctionNode",
+      "label": "Step 1 – Data Collector",
+      "description": "Fetches stock price, financials, analyst ratings, SEC filings",
+      "position": { "x": 100, "y": 250 },
+      "data": {
+        "module": "agents.data_collector",
+        "class": "DataCollectorAgent",
+        "method": "run",
+        "inputs": ["ticker"],
+        "outputs": ["raw_financial_data"]
+      }
+    },
+    {
+      "id": "node_validator",
+      "type": "PythonFunctionNode",
+      "label": "Step 2 – Data Validator",
+      "description": "Validates data quality; checks missing fields, duplicates, currency mismatches",
+      "position": { "x": 100, "y": 400 },
+      "data": {
+        "module": "agents.validator",
+        "class": "DataValidationAgent",
+        "method": "run",
+        "inputs": ["raw_financial_data"],
+        "outputs": ["validated_data"]
+      }
+    },
+    {
+      "id": "node_ratio_agent",
+      "type": "PythonFunctionNode",
+      "label": "Steps 3 & 4 – KPI Extraction + Ratio Calculation",
+      "description": "Extracts KPIs and calculates all financial ratios",
+      "position": { "x": 100, "y": 550 },
+      "data": {
+        "module": "agents.ratio_agent",
+        "class": "FinancialRatioAgent",
+        "method": "run",
+        "inputs": ["validated_data"],
+        "outputs": ["enriched_data"]
+      }
+    },
+    {
+      "id": "node_competitor",
+      "type": "AsyncPythonFunctionNode",
+      "label": "Step 5 – Competitor Analysis",
+      "description": "Identifies peers and runs parallel mini-pipelines for comparison",
+      "position": { "x": 100, "y": 700 },
+      "data": {
+        "module": "agents.competitor_agent",
+        "class": "CompetitorAgent",
+        "method": "run",
+        "inputs": ["enriched_data"],
+        "outputs": ["competitor_data"]
+      }
+    },
+    {
+      "id": "node_news",
+      "type": "AsyncPythonFunctionNode",
+      "label": "Step 6 – News Fetcher",
+      "description": "Collects, deduplicates, and ranks financial news from NewsAPI and Marketaux",
+      "position": { "x": 100, "y": 850 },
+      "data": {
+        "module": "agents.news_agent",
+        "class": "NewsAgent",
+        "method": "run",
+        "inputs": ["competitor_data"],
+        "outputs": ["news_data"]
+      }
+    },
+    {
+      "id": "node_sentiment",
+      "type": "PythonFunctionNode",
+      "label": "Step 7 – Sentiment Analyzer (IBM Granite)",
+      "description": "Classifies each article using Granite LLM; aggregates overall sentiment",
+      "position": { "x": 100, "y": 1000 },
+      "data": {
+        "module": "agents.sentiment_agent",
+        "class": "SentimentAgent",
+        "method": "run",
+        "inputs": ["news_data"],
+        "outputs": ["sentiment_data"],
+        "llm": {
+          "provider": "ibm_watsonx",
+          "model": "ibm/granite-13b-instruct-v2",
+          "temperature": 0.05
+        }
+      }
+    },
+    {
+      "id": "node_risk",
+      "type": "PythonFunctionNode",
+      "label": "Step 8 – Risk Assessment",
+      "description": "Scores 8 risk dimensions; computes weighted Overall Risk Score (0-100)",
+      "position": { "x": 100, "y": 1150 },
+      "data": {
+        "module": "agents.risk_agent",
+        "class": "RiskAgent",
+        "method": "run",
+        "inputs": ["sentiment_data"],
+        "outputs": ["risk_data"]
+      }
+    },
+    {
+      "id": "node_prediction",
+      "type": "PythonFunctionNode",
+      "label": "Step 9 – Prediction Agent (IBM Granite)",
+      "description": "Generates short, medium, long-term outlooks with price targets",
+      "position": { "x": 100, "y": 1300 },
+      "data": {
+        "module": "agents.prediction_agent",
+        "class": "PredictionAgent",
+        "method": "run",
+        "inputs": ["risk_data"],
+        "outputs": ["prediction_data"],
+        "llm": {
+          "provider": "ibm_watsonx",
+          "model": "ibm/granite-13b-instruct-v2",
+          "temperature": 0.1
+        }
+      }
+    },
+    {
+      "id": "node_recommendation",
+      "type": "PythonFunctionNode",
+      "label": "Step 10 – Recommendation (IBM Granite)",
+      "description": "Final Strong Buy → Strong Sell recommendation with Granite reasoning",
+      "position": { "x": 100, "y": 1450 },
+      "data": {
+        "module": "agents.recommendation_agent",
+        "class": "RecommendationAgent",
+        "method": "run",
+        "inputs": ["prediction_data"],
+        "outputs": ["recommendation_data"],
+        "llm": {
+          "provider": "ibm_watsonx",
+          "model": "ibm/granite-13b-instruct-v2",
+          "temperature": 0.2
+        }
+      }
+    },
+    {
+      "id": "node_report",
+      "type": "PythonFunctionNode",
+      "label": "Step 11 – Report Generator",
+      "description": "Generates HTML, PDF, JSON reports with embedded Plotly charts",
+      "position": { "x": 100, "y": 1600 },
+      "data": {
+        "module": "agents.report_agent",
+        "class": "ReportAgent",
+        "method": "run",
+        "inputs": ["recommendation_data"],
+        "outputs": ["final_report"]
+      }
+    },
+    {
+      "id": "node_output",
+      "type": "JSONOutput",
+      "label": "Dashboard / Report Output",
+      "description": "Returns the full enriched payload to the API and frontend",
+      "position": { "x": 100, "y": 1750 },
+      "data": {
+        "inputs": ["final_report"]
+      }
+    }
+  ],
+  "edges": [
+    { "source": "node_input",           "target": "node_data_collector",  "label": "ticker" },
+    { "source": "node_data_collector",  "target": "node_validator",        "label": "raw_data" },
+    { "source": "node_validator",       "target": "node_ratio_agent",      "label": "validated_data" },
+    { "source": "node_ratio_agent",     "target": "node_competitor",       "label": "enriched_data" },
+    { "source": "node_competitor",      "target": "node_news",             "label": "data+competitors" },
+    { "source": "node_news",            "target": "node_sentiment",        "label": "data+news" },
+    { "source": "node_sentiment",       "target": "node_risk",             "label": "data+sentiment" },
+    { "source": "node_risk",            "target": "node_prediction",       "label": "data+risk" },
+    { "source": "node_prediction",      "target": "node_recommendation",   "label": "data+predictions" },
+    { "source": "node_recommendation",  "target": "node_report",           "label": "data+recommendation" },
+    { "source": "node_report",          "target": "node_output",           "label": "full_payload" }
+  ],
+  "metadata": {
+    "ibm_langflow_version": "1.0",
+    "created_by": "Investment Analyst Agent",
+    "llm_provider": "ibm_watsonx",
+    "models_used": ["ibm/granite-13b-instruct-v2"],
+    "external_apis": ["yfinance", "finnhub", "newsapi", "marketaux", "sec_edgar"],
+    "retry_policy": {
+      "max_attempts": 3,
+      "backoff_multiplier": 2,
+      "min_wait_seconds": 2
+    }
+  }
+}

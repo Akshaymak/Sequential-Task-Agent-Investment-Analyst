@@ -1,0 +1,832 @@
+{
+  "ticker": "RELIANCE.NS",
+  "original_ticker": "RELIANCE",
+  "timestamp": "2026-07-31T07:13:18.904505",
+  "analyst_ratings": [],
+  "earnings_history": [],
+  "sec_filings": [],
+  "_run_id": "a35a4ca8-9c4",
+  "validation_report": {
+    "ticker": "RELIANCE.NS",
+    "is_valid": true,
+    "issue_count": 0,
+    "issues": [],
+    "missing_fields": [],
+    "warnings": [],
+    "timestamp": "2026-07-31T07:13:18.911708"
+  },
+  "kpis": {
+    "revenue": 10572190000000.0,
+    "net_income": 807750000000.0,
+    "gross_profit": 2703950000000.0,
+    "operating_income": 1213770000000.0,
+    "ebitda": 2049060000000.0,
+    "interest_expense": 240560000000.0,
+    "total_assets": 21781400000000.0,
+    "total_liabilities": 10922740000000.0,
+    "total_equity": 10858660000000.0,
+    "current_assets": 5942490000000.0,
+    "current_liabilities": 5412540000000.0,
+    "total_debt": 3980000000000.0,
+    "cash": 1373270000000.0,
+    "inventory": 1669410000000.0,
+    "book_value_per_share": 668.045,
+    "free_cash_flow": 691970000000.0,
+    "operating_cash_flow": 1921130000000.0,
+    "eps": 55.98,
+    "pe_ratio": 23.22258,
+    "peg_ratio": 0.82,
+    "pb_ratio": 1.9459767,
+    "dividend_yield": 0.47,
+    "market_cap": 17592213307392,
+    "shares_outstanding": 13532472634
+  },
+  "ratios": {
+    "current_ratio": 1.0979,
+    "quick_ratio": 0.7895,
+    "debt_equity_ratio": 0.3665,
+    "interest_coverage": 8.5179,
+    "gross_margin": 25.5761,
+    "operating_margin": 11.4808,
+    "net_margin": 7.6403,
+    "roe": 7.4388,
+    "roa": 3.7084,
+    "free_cash_flow_margin": 6.5452,
+    "revenue_growth_yoy": 9.5912,
+    "eps_growth_yoy": 15.9705,
+    "pe_ratio": 23.22258,
+    "pb_ratio": 1.9459767,
+    "peg_ratio": 0.82,
+    "ps_ratio": 1.664,
+    "ev_ebitda": 9.8577,
+    "dividend_yield": 47.0,
+    "payout_ratio": 20.83
+  },
+  "competitor_analysis": {
+    "target": "RELIANCE.NS",
+    "peers": [
+      "TCS.NS",
+      "HDFCBANK.NS",
+      "INFY.NS",
+      "HINDUNILVR.NS"
+    ],
+    "comparison_table": [
+      {
+        "ticker": "RELIANCE.NS",
+        "name": "RELIANCE INDUSTRIES LTD",
+        "sector": "Energy",
+        "market_cap": 17592213307392,
+        "revenue": 10572190000000.0,
+        "net_income": 807750000000.0,
+        "ebitda": 2049060000000.0,
+        "eps": 55.98,
+        "pe_ratio": 23.22258,
+        "pb_ratio": 1.9459767,
+        "gross_margin": 25.5761,
+        "operating_margin": 11.4808,
+        "net_margin": 7.6403,
+        "revenue_growth_yoy": 9.5912,
+        "roe": 7.4388,
+        "debt_equity_ratio": 0.3665,
+        "dividend_yield": 47.0,
+        "current_price": 1300.0,
+        "rank": 1
+      },
+      {
+        "ticker": "TCS.NS",
+        "name": "TATA CONSULTANCY SERV LT",
+        "sector": "Technology",
+        "market_cap": 8614666305536,
+        "revenue": 2670210000000.0,
+        "net_income": 492100000000.0,
+        "ebitda": 722740000000.0,
+        "eps": 136.91,
+        "pe_ratio": 17.390985,
+        "pb_ratio": 7.8577228,
+        "gross_margin": 45.0968,
+        "operating_margin": 25.0999,
+        "net_margin": 18.4293,
+        "revenue_growth_yoy": 4.5812,
+        "roe": 45.364,
+        "debt_equity_ratio": 0.104,
+        "dividend_yield": 266.0,
+        "current_price": 2381.0,
+        "rank": 3
+      },
+      {
+        "ticker": "HDFCBANK.NS",
+        "name": "HDFC BANK LTD",
+        "sector": "Financial Services",
+        "market_cap": 11548375384064,
+        "revenue": 1925667800000.0,
+        "net_income": 704793400000.0,
+        "ebitda": null,
+        "eps": 46.07,
+        "pe_ratio": 16.271978,
+        "pb_ratio": 1.9035685,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": 36.5999,
+        "revenue_growth_yoy": 4.7332,
+        "roe": 7.6937,
+        "debt_equity_ratio": 0.7252,
+        "dividend_yield": 174.0,
+        "current_price": 749.65,
+        "rank": 2
+      },
+      {
+        "ticker": "INFY.NS",
+        "name": "INFOSYS LIMITED",
+        "sector": "Technology",
+        "market_cap": 4601345474560,
+        "revenue": 20158000000.0,
+        "net_income": 3313000000.0,
+        "ebitda": 5105000000.0,
+        "eps": 77.51,
+        "pe_ratio": 14.657463,
+        "pb_ratio": 5.0036235,
+        "gross_margin": 30.1568,
+        "operating_margin": 20.2848,
+        "net_margin": 16.4352,
+        "revenue_growth_yoy": 4.5702,
+        "roe": 33.6687,
+        "debt_equity_ratio": 0.0983,
+        "dividend_yield": 433.0,
+        "current_price": 1136.1,
+        "rank": 5
+      },
+      {
+        "ticker": "HINDUNILVR.NS",
+        "name": "HINDUSTAN UNILEVER LTD.",
+        "sector": "Consumer Defensive",
+        "market_cap": 4924508209152,
+        "revenue": 637630000000.0,
+        "net_income": 150400000000.0,
+        "ebitda": 156580000000.0,
+        "eps": 44.9,
+        "pe_ratio": 46.679283,
+        "pb_ratio": 10.103839,
+        "gross_margin": 48.5031,
+        "operating_margin": 21.5187,
+        "net_margin": 23.5873,
+        "revenue_growth_yoy": 5.2664,
+        "roe": 30.6895,
+        "debt_equity_ratio": 0.0302,
+        "dividend_yield": 208.0,
+        "current_price": 2095.9,
+        "rank": 4
+      }
+    ],
+    "ranked": [
+      {
+        "ticker": "RELIANCE.NS",
+        "name": "RELIANCE INDUSTRIES LTD",
+        "sector": "Energy",
+        "market_cap": 17592213307392,
+        "revenue": 10572190000000.0,
+        "net_income": 807750000000.0,
+        "ebitda": 2049060000000.0,
+        "eps": 55.98,
+        "pe_ratio": 23.22258,
+        "pb_ratio": 1.9459767,
+        "gross_margin": 25.5761,
+        "operating_margin": 11.4808,
+        "net_margin": 7.6403,
+        "revenue_growth_yoy": 9.5912,
+        "roe": 7.4388,
+        "debt_equity_ratio": 0.3665,
+        "dividend_yield": 47.0,
+        "current_price": 1300.0,
+        "rank": 1
+      },
+      {
+        "ticker": "HDFCBANK.NS",
+        "name": "HDFC BANK LTD",
+        "sector": "Financial Services",
+        "market_cap": 11548375384064,
+        "revenue": 1925667800000.0,
+        "net_income": 704793400000.0,
+        "ebitda": null,
+        "eps": 46.07,
+        "pe_ratio": 16.271978,
+        "pb_ratio": 1.9035685,
+        "gross_margin": null,
+        "operating_margin": null,
+        "net_margin": 36.5999,
+        "revenue_growth_yoy": 4.7332,
+        "roe": 7.6937,
+        "debt_equity_ratio": 0.7252,
+        "dividend_yield": 174.0,
+        "current_price": 749.65,
+        "rank": 2
+      },
+      {
+        "ticker": "TCS.NS",
+        "name": "TATA CONSULTANCY SERV LT",
+        "sector": "Technology",
+        "market_cap": 8614666305536,
+        "revenue": 2670210000000.0,
+        "net_income": 492100000000.0,
+        "ebitda": 722740000000.0,
+        "eps": 136.91,
+        "pe_ratio": 17.390985,
+        "pb_ratio": 7.8577228,
+        "gross_margin": 45.0968,
+        "operating_margin": 25.0999,
+        "net_margin": 18.4293,
+        "revenue_growth_yoy": 4.5812,
+        "roe": 45.364,
+        "debt_equity_ratio": 0.104,
+        "dividend_yield": 266.0,
+        "current_price": 2381.0,
+        "rank": 3
+      },
+      {
+        "ticker": "HINDUNILVR.NS",
+        "name": "HINDUSTAN UNILEVER LTD.",
+        "sector": "Consumer Defensive",
+        "market_cap": 4924508209152,
+        "revenue": 637630000000.0,
+        "net_income": 150400000000.0,
+        "ebitda": 156580000000.0,
+        "eps": 44.9,
+        "pe_ratio": 46.679283,
+        "pb_ratio": 10.103839,
+        "gross_margin": 48.5031,
+        "operating_margin": 21.5187,
+        "net_margin": 23.5873,
+        "revenue_growth_yoy": 5.2664,
+        "roe": 30.6895,
+        "debt_equity_ratio": 0.0302,
+        "dividend_yield": 208.0,
+        "current_price": 2095.9,
+        "rank": 4
+      },
+      {
+        "ticker": "INFY.NS",
+        "name": "INFOSYS LIMITED",
+        "sector": "Technology",
+        "market_cap": 4601345474560,
+        "revenue": 20158000000.0,
+        "net_income": 3313000000.0,
+        "ebitda": 5105000000.0,
+        "eps": 77.51,
+        "pe_ratio": 14.657463,
+        "pb_ratio": 5.0036235,
+        "gross_margin": 30.1568,
+        "operating_margin": 20.2848,
+        "net_margin": 16.4352,
+        "revenue_growth_yoy": 4.5702,
+        "roe": 33.6687,
+        "debt_equity_ratio": 0.0983,
+        "dividend_yield": 433.0,
+        "current_price": 1136.1,
+        "rank": 5
+      }
+    ],
+    "best_value_pe": {
+      "ticker": "INFY.NS",
+      "name": "INFOSYS LIMITED",
+      "sector": "Technology",
+      "market_cap": 4601345474560,
+      "revenue": 20158000000.0,
+      "net_income": 3313000000.0,
+      "ebitda": 5105000000.0,
+      "eps": 77.51,
+      "pe_ratio": 14.657463,
+      "pb_ratio": 5.0036235,
+      "gross_margin": 30.1568,
+      "operating_margin": 20.2848,
+      "net_margin": 16.4352,
+      "revenue_growth_yoy": 4.5702,
+      "roe": 33.6687,
+      "debt_equity_ratio": 0.0983,
+      "dividend_yield": 433.0,
+      "current_price": 1136.1,
+      "rank": 5
+    },
+    "highest_margin": {
+      "ticker": "HDFCBANK.NS",
+      "name": "HDFC BANK LTD",
+      "sector": "Financial Services",
+      "market_cap": 11548375384064,
+      "revenue": 1925667800000.0,
+      "net_income": 704793400000.0,
+      "ebitda": null,
+      "eps": 46.07,
+      "pe_ratio": 16.271978,
+      "pb_ratio": 1.9035685,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": 36.5999,
+      "revenue_growth_yoy": 4.7332,
+      "roe": 7.6937,
+      "debt_equity_ratio": 0.7252,
+      "dividend_yield": 174.0,
+      "current_price": 749.65,
+      "rank": 2
+    },
+    "fastest_growth": {
+      "ticker": "RELIANCE.NS",
+      "name": "RELIANCE INDUSTRIES LTD",
+      "sector": "Energy",
+      "market_cap": 17592213307392,
+      "revenue": 10572190000000.0,
+      "net_income": 807750000000.0,
+      "ebitda": 2049060000000.0,
+      "eps": 55.98,
+      "pe_ratio": 23.22258,
+      "pb_ratio": 1.9459767,
+      "gross_margin": 25.5761,
+      "operating_margin": 11.4808,
+      "net_margin": 7.6403,
+      "revenue_growth_yoy": 9.5912,
+      "roe": 7.4388,
+      "debt_equity_ratio": 0.3665,
+      "dividend_yield": 47.0,
+      "current_price": 1300.0,
+      "rank": 1
+    }
+  },
+  "news": [
+    {
+      "id": "fa6844911ddb1f023edac5439eb813dd",
+      "title": "Reliance Industries Stock Price Forecast. Should You Buy RELIANCE.NS?",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE0zd2NGTndPZkRaUC1jaWlLLWRVR21la1QzU2laeG9UemFSaU85R0xuQWdpQlF4OTRqY3V3WG5rRG1SX21xaERBdUI5eUdJb3hqeFE?oc=5\" target=\"_blank\">Reliance Industries Stock Price Forecast. Should You Buy RELIANCE.NS?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">StockInvest.us</font>",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0zd2NGTndPZkRaUC1jaWlLLWRVR21la1QzU2laeG9UemFSaU85R0xuQWdpQlF4OTRqY3V3WG5rRG1SX21xaERBdUI5eUdJb3hqeFE?oc=5",
+      "source": "StockInvest.us",
+      "published_at": "2020-12-16T21:45:45",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "643c69cca287bff972d22d74b2d75a31",
+      "title": "Reliance slips to one-month low as key segments' earnings underwhelm",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxNQk1lQnFGWHpDYmlfSzZIT1dsUDl4X1dxZWN6SFdMZHFEbC1hRDlXRWlobTRZMmpLbXlvTml1eUlkTWpJeEktX3FGNHpUSlN0LVM1YmRoMDNmOTFmVXdNRG0zWXZPNlZhZjdHUDVkampMS3lnYkpiMEVLWGNsXzIyVjNCSzByaUhFOHotVk9xSmVUUGhmTXJCa2UtaEN1NWVmUzY0QmlQa1lTMHdqNEE?oc=5\" target=\"_blank\">Reliance slips to one-month low as key segments' earnings underwhelm</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQk1lQnFGWHpDYmlfSzZIT1dsUDl4X1dxZWN6SFdMZHFEbC1hRDlXRWlobTRZMmpLbXlvTml1eUlkTWpJeEktX3FGNHpUSlN0LVM1YmRoMDNmOTFmVXdNRG0zWXZPNlZhZjdHUDVkampMS3lnYkpiMEVLWGNsXzIyVjNCSzByaUhFOHotVk9xSmVUUGhmTXJCa2UtaEN1NWVmUzY0QmlQa1lTMHdqNEE?oc=5",
+      "source": "Reuters",
+      "published_at": "2025-07-21T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "a167c7882b11d5f7a52534462368ed11",
+      "title": "Reliance leads India's stock benchmarks towards record high levels",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxONWhubFN3QXNJMzR5RGliRFg2RmVTWlRnWm9ieGgwRGNxdlRqYTJkOEExY2lWSXlqMUQtd3hSMVktSFRIaTRNVFBLakhleHNjUkUxZ1dlMzI1a05MSmpuMWw2cWgyb2U0ZHp6Z0VzOFlLX3FqY1FrSUtrdEFYR2FlR24wV095YmhJeHlNUEdLU1BhWklWWGlfbmFheXBXeTFNdmJ3Q2JCX1MyNzA2ZFQ1TQ?oc=5\" target=\"_blank\">Reliance leads India's stock benchmarks towards record high levels</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONWhubFN3QXNJMzR5RGliRFg2RmVTWlRnWm9ieGgwRGNxdlRqYTJkOEExY2lWSXlqMUQtd3hSMVktSFRIaTRNVFBLakhleHNjUkUxZ1dlMzI1a05MSmpuMWw2cWgyb2U0ZHp6Z0VzOFlLX3FqY1FrSUtrdEFYR2FlR24wV095YmhJeHlNUEdLU1BhWklWWGlfbmFheXBXeTFNdmJ3Q2JCX1MyNzA2ZFQ1TQ?oc=5",
+      "source": "Reuters",
+      "published_at": "2025-11-20T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "2f53fdf5e40b54913c15600deb82891b",
+      "title": "Indian shares slip from near record highs as Reliance, HDFC Bank weigh",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxQLTMwRkh1TGRoMGdEdS10NlI4RDdDXzNvaHVZTjFDaGlFLXZ0RlVrdExsWUdXMmJKdEtNRVctd1ZzX3hHM3BoT21TYmpOME5OWXpTc1VDYlp4QlhJTTRvbXR1S1dKcjdwVnlSM01oeVBlMDczZkJBbDdMMmRjbUh6cXV6TzNHQ3N3UlNQQnR6NkdPdGt1aS1qeC1JSS1VRjhNWmxReWRIbGg?oc=5\" target=\"_blank\">Indian shares slip from near record highs as Reliance, HDFC Bank weigh</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQLTMwRkh1TGRoMGdEdS10NlI4RDdDXzNvaHVZTjFDaGlFLXZ0RlVrdExsWUdXMmJKdEtNRVctd1ZzX3hHM3BoT21TYmpOME5OWXpTc1VDYlp4QlhJTTRvbXR1S1dKcjdwVnlSM01oeVBlMDczZkJBbDdMMmRjbUh6cXV6TzNHQ3N3UlNQQnR6NkdPdGt1aS1qeC1JSS1VRjhNWmxReWRIbGg?oc=5",
+      "source": "Reuters",
+      "published_at": "2026-01-05T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "b7095acadec24963279b139cb7116c59",
+      "title": "Reliance heads for worst day since 2024 on retail sector worries",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxNbkwyOFhHcUhTb3JpWkw3OTlEQkJuUzh2MzFPNm9Pb21YWFlma1VVMndnLTFhYUl3ZHRIQ2Q4Q1F5aFpjX0hkMkIyN2l3aEY1bGE0ZEVUMXZwXzMwTkxJbFhmUEZLY05ZVE51TjFCamEtT21mb2hxTUV1Y1RDYkw5V0hqNEROZw?oc=5\" target=\"_blank\">Reliance heads for worst day since 2024 on retail sector worries</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance Singapore</font>",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbkwyOFhHcUhTb3JpWkw3OTlEQkJuUzh2MzFPNm9Pb21YWFlma1VVMndnLTFhYUl3ZHRIQ2Q4Q1F5aFpjX0hkMkIyN2l3aEY1bGE0ZEVUMXZwXzMwTkxJbFhmUEZLY05ZVE51TjFCamEtT21mb2hxTUV1Y1RDYkw5V0hqNEROZw?oc=5",
+      "source": "Yahoo Finance Singapore",
+      "published_at": "2026-01-05T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "e7f8d4fe960d494cde82534e04d3076f",
+      "title": "India's Reliance falls after missing profit view on retail slowdown",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxQTTZnU2hHSy1kQ0xDM0h0VHpNUUMtYi1VR1RPM2tLNXYtX1JWaGRLLVdvN0JtWW1EaUJWUXUxaDdKbUczSzE0eURYS3Y3TWJmdVdEWC1FTzN6Q04waThmT2ZiV290dXdtUmFNN0xuamZtc01oQ1VaOVRNQmFtVkFtV0JjYkQzNHBwek5TTWdB?oc=5\" target=\"_blank\">India's Reliance falls after missing profit view on retail slowdown</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance Singapore</font>",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTTZnU2hHSy1kQ0xDM0h0VHpNUUMtYi1VR1RPM2tLNXYtX1JWaGRLLVdvN0JtWW1EaUJWUXUxaDdKbUczSzE0eURYS3Y3TWJmdVdEWC1FTzN6Q04waThmT2ZiV290dXdtUmFNN0xuamZtc01oQ1VaOVRNQmFtVkFtV0JjYkQzNHBwek5TTWdB?oc=5",
+      "source": "Yahoo Finance Singapore",
+      "published_at": "2026-01-18T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "1ae9473ebe48d841b23b904dee91ee81",
+      "title": "How The Story Behind Reliance Industries (NSEI:RELIANCE) Fair Value Is Quietly Changing",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiiwFBVV95cUxNU3FINUxMY3VBd0lNV0w2T0ktaXV4bDBCeE93Yk83S2psVjFRM0E0TjY0emtNdjFhbTZja0p4SzZDUlN6NlpIb3dCWWtUY0VfWm93dERfSUVmQURDUXMxY3ZkS1IzLVdrdkZlWVh6MzFkejVnNFM5X01SRHBDbF9ta2R0V05UX0dUOFpn?oc=5\" target=\"_blank\">How The Story Behind Reliance Industries (NSEI:RELIANCE) Fair Value Is Quietly Changing</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNU3FINUxMY3VBd0lNV0w2T0ktaXV4bDBCeE93Yk83S2psVjFRM0E0TjY0emtNdjFhbTZja0p4SzZDUlN6NlpIb3dCWWtUY0VfWm93dERfSUVmQURDUXMxY3ZkS1IzLVdrdkZlWVh6MzFkejVnNFM5X01SRHBDbF9ta2R0V05UX0dUOFpn?oc=5",
+      "source": "Yahoo Finance",
+      "published_at": "2026-01-19T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "b8405c91c9a0bfecbfae48792cc3298f",
+      "title": "India File: Ambani's Reliance faces a rare January setback",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxNYi1wQURoZk82Vnk4czBWTWFCek43TDZESnhSVXpncHRjSmo0R2ZLUkNuMUV5WXZld05DR2dsSjNFQlVoUnFELXpwUnFhWnYyOXZwQml3NWp2R1B2cW41TUM0X25sVnBZYUwyajZUdXl0aWk3eTJpbF84MDcwZHVMNzRNNUw0Q3IxOXFkQi1LYkhXYUtJV0tpSGZmMUZhN042dFV4eQ?oc=5\" target=\"_blank\">India File: Ambani's Reliance faces a rare January setback</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYi1wQURoZk82Vnk4czBWTWFCek43TDZESnhSVXpncHRjSmo0R2ZLUkNuMUV5WXZld05DR2dsSjNFQlVoUnFELXpwUnFhWnYyOXZwQml3NWp2R1B2cW41TUM0X25sVnBZYUwyajZUdXl0aWk3eTJpbF84MDcwZHVMNzRNNUw0Q3IxOXFkQi1LYkhXYUtJV0tpSGZmMUZhN042dFV4eQ?oc=5",
+      "source": "Reuters",
+      "published_at": "2026-01-20T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "8b7134c93afe3b16e2e4fc185b9d4d30",
+      "title": "India\u2019s Reliance tumbles into deepest oversold level in years",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxOcVQ5eEdlSHEyUmFnVWx5UlhFdzBkbFQ5bU5HYWZtbEJiNjhkQVBjWGdMU1hMQjV2Rzc2elZreXdqQ1RUaTdHYURLYWQ5TkthRjl2bTFiUHJjNTRYSTVUV21uS214LUVtMmJBS3RlZm96Rmd2NmJzNUFZU0F6Z2xfbG9YRDlBazJNN21RYjBJd0NBQQ?oc=5\" target=\"_blank\">India\u2019s Reliance tumbles into deepest oversold level in years</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance Singapore</font>",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcVQ5eEdlSHEyUmFnVWx5UlhFdzBkbFQ5bU5HYWZtbEJiNjhkQVBjWGdMU1hMQjV2Rzc2elZreXdqQ1RUaTdHYURLYWQ5TkthRjl2bTFiUHJjNTRYSTVUV21uS214LUVtMmJBS3RlZm96Rmd2NmJzNUFZU0F6Z2xfbG9YRDlBazJNN21RYjBJd0NBQQ?oc=5",
+      "source": "Yahoo Finance Singapore",
+      "published_at": "2026-01-20T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "a6ad1b57b5ac3d8bdb9745900aa1fa81",
+      "title": "What Recent Developments Mean For The Reliance Industries NSEI RELIANCE Investment Story",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMilAFBVV95cUxOdTdYNnNrcmlVMUl4M00tS0JiTlFvenBjcXpWTzBRT21NeHdtZzdxQ0pheTh5S2VuVkpqd0NVTUQ1Q1JGRHR6MlcxQ1VCQi1jZXV2dHU2ellnZ2hGVzlxLTByNWtWQ2tHVWFkVUhzWHBNNzFPZXB1RmZLeEF4VUxQQTYtNlliTDRBYzJabjZnMThCTEQy?oc=5\" target=\"_blank\">What Recent Developments Mean For The Reliance Industries NSEI RELIANCE Investment Story</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdTdYNnNrcmlVMUl4M00tS0JiTlFvenBjcXpWTzBRT21NeHdtZzdxQ0pheTh5S2VuVkpqd0NVTUQ1Q1JGRHR6MlcxQ1VCQi1jZXV2dHU2ellnZ2hGVzlxLTByNWtWQ2tHVWFkVUhzWHBNNzFPZXB1RmZLeEF4VUxQQTYtNlliTDRBYzJabjZnMThCTEQy?oc=5",
+      "source": "Yahoo Finance",
+      "published_at": "2026-02-03T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "44bfdc22d1663135efa0f0b1c5960251",
+      "title": "Indian shares notch best day in 9 months as Reliance, financials surge after US trade deal",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxNMjMyVkVOZXdRN25FaDhFelRRZ0s2YU5HaDFLWnNRVUV5X0p1RHNjOUYxWU1zZTlQRDdjZUhYUDJRbFhYSDdwX3hFLXZXeUtYdFUzMGFHdHpLNGQyQlhGaW5MblZnOGVpQlRMUnM3eWQ3eHJNcHFfMHNZRTZfOXRHSjl1RDNBWFQxYjR0M0NWVVZTOVFjQV9IcGtWSUhXZw?oc=5\" target=\"_blank\">Indian shares notch best day in 9 months as Reliance, financials surge after US trade deal</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMjMyVkVOZXdRN25FaDhFelRRZ0s2YU5HaDFLWnNRVUV5X0p1RHNjOUYxWU1zZTlQRDdjZUhYUDJRbFhYSDdwX3hFLXZXeUtYdFUzMGFHdHpLNGQyQlhGaW5MblZnOGVpQlRMUnM3eWQ3eHJNcHFfMHNZRTZfOXRHSjl1RDNBWFQxYjR0M0NWVVZTOVFjQV9IcGtWSUhXZw?oc=5",
+      "source": "Reuters",
+      "published_at": "2026-02-03T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "bc5774aa450503eca2dfb7597357f9f4",
+      "title": "Ambani's Reliance Jio hires 17 banks for IPO, will raise no new funds, sources say",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxQeGExZ09IMXdQclFlaF9yLVhwS2dHWkpZVXpWWE5kTFdfT09XRHpEYzRhdkc0emxXT2xUY3Z5WDdpZFpQQXhVbWRoVXZwaVBITWxidjNveWdjelRHbW1EdjZmdjdhTUNHeWNCaDRMRUoweGlEcnVTYUhlR0R6ZVhWQ2d0RHpqN0dZ?oc=5\" target=\"_blank\">Ambani's Reliance Jio hires 17 banks for IPO, will raise no new funds, sources say</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance Singapore</font>",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQeGExZ09IMXdQclFlaF9yLVhwS2dHWkpZVXpWWE5kTFdfT09XRHpEYzRhdkc0emxXT2xUY3Z5WDdpZFpQQXhVbWRoVXZwaVBITWxidjNveWdjelRHbW1EdjZmdjdhTUNHeWNCaDRMRUoweGlEcnVTYUhlR0R6ZVhWQ2d0RHpqN0dZ?oc=5",
+      "source": "Yahoo Finance Singapore",
+      "published_at": "2026-03-18T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "b5d171648ca539479696adbe30ac499f",
+      "title": "How The Investment Story For Reliance Industries (NSEI:RELIANCE) Is Quietly Shifting On New Assumptions",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVlUWEhsUTZKUEtuMXpLNU5oYzdTUmsyQ0xJeTFMZEZtcVRJbGVvOXZTeXR5cTJoaHc5SWx0RnJvWFV2Y1FERXBFNFhKMHY1RGtaYXNqcUFBY01WeTRMbmxhSkMxcUI2d3FseldTVzNRSm95YVp1VGtoeF9hbmVFVHU1V0R2MWJVQ1hIeU5iUDdrVDFTM20yaS1faFR6dHZFNjYtMXZIRzZkZw?oc=5\" target=\"_blank\">How The Investment Story For Reliance Industries (NSEI:RELIANCE) Is Quietly Shifting On New Assumptions</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVlUWEhsUTZKUEtuMXpLNU5oYzdTUmsyQ0xJeTFMZEZtcVRJbGVvOXZTeXR5cTJoaHc5SWx0RnJvWFV2Y1FERXBFNFhKMHY1RGtaYXNqcUFBY01WeTRMbmxhSkMxcUI2d3FseldTVzNRSm95YVp1VGtoeF9hbmVFVHU1V0R2MWJVQ1hIeU5iUDdrVDFTM20yaS1faFR6dHZFNjYtMXZIRzZkZw?oc=5",
+      "source": "Yahoo Finance",
+      "published_at": "2026-04-03T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "e84e92caf95f9a26dea645c6c728c5d2",
+      "title": "Reliance helps Indian shares, but Iran war caution persists",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc2FBR1hTVGw3dDVCVld5YXhPNnM0YlNHZE1WOEpfSEdubU9zV1JyZF9RaTF4TGtsQjBPeFNQWTNFcWJhdEFVRWtJZ3NYdF9oamN3UFNJUUxfUkIwam9ReGZvUkFCeERzcS12Y1B3M2VlQkNUN283dTZuX1VYZHd6bnMwelhHV09XYW1Db3NRcHJUSFRsRHVoU0RuSnZfZDdHcFJsLUtWdlJCNUU?oc=5\" target=\"_blank\">Reliance helps Indian shares, but Iran war caution persists</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOc2FBR1hTVGw3dDVCVld5YXhPNnM0YlNHZE1WOEpfSEdubU9zV1JyZF9RaTF4TGtsQjBPeFNQWTNFcWJhdEFVRWtJZ3NYdF9oamN3UFNJUUxfUkIwam9ReGZvUkFCeERzcS12Y1B3M2VlQkNUN283dTZuX1VYZHd6bnMwelhHV09XYW1Db3NRcHJUSFRsRHVoU0RuSnZfZDdHcFJsLUtWdlJCNUU?oc=5",
+      "source": "Reuters",
+      "published_at": "2026-05-20T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "a1dc98d5021431def69eb8d3f909bd2e",
+      "title": "How The Story On Reliance Industries (NSEI:RELIANCE) Is Shifting Around A \u20b91,696 Fair Value",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxOZXYteHlFS1U3aFExOGVKUERmSTRTYm9xOGpkN1NRa21PYl96SDF4T2tLMDVBMzJoaVE1OGhFY0pUY1hHNXRKb1FEbEdzSU5oeGVSbmdXTlJrbDQyM0ZZam5mSDFIQnR3QWM5VTVEVV9QMkJwby15WWxMZExjUHRCQmZrcDEyZWZWMlZMYnczZWF6LWc5czMtTG56YmxEMjg0Y0ZGcnV3QQ?oc=5\" target=\"_blank\">How The Story On Reliance Industries (NSEI:RELIANCE) Is Shifting Around A \u20b91,696 Fair Value</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZXYteHlFS1U3aFExOGVKUERmSTRTYm9xOGpkN1NRa21PYl96SDF4T2tLMDVBMzJoaVE1OGhFY0pUY1hHNXRKb1FEbEdzSU5oeGVSbmdXTlJrbDQyM0ZZam5mSDFIQnR3QWM5VTVEVV9QMkJwby15WWxMZExjUHRCQmZrcDEyZWZWMlZMYnczZWF6LWc5czMtTG56YmxEMjg0Y0ZGcnV3QQ?oc=5",
+      "source": "Yahoo Finance",
+      "published_at": "2026-05-20T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "96563bd95cd03252e34f65e981fb18c3",
+      "title": "Reliance Industries (NSEI:RELIANCE) Stock Fair Value Edges Higher After Analyst Fine Tuning",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxQSHU3STBzZ3ZqTzE4bzQ3Mkt5bmduVjRUSnB4Zk5yeklGenpvc2x1T0pOcml4YURrNXpubzFxaUt5aUI3bW13TENjaXRoMW1DTFoxcnJWN2dtNFBWME94aElhblNpYWRSQ0JNejNMQ01hV3cwT2FTaVBTOVFiYTh1YzZIczlhWnBiR09wWnhBbzNTMEJwMzRIQjBOcGk0MTBKSFpXdGIxOA?oc=5\" target=\"_blank\">Reliance Industries (NSEI:RELIANCE) Stock Fair Value Edges Higher After Analyst Fine Tuning</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSHU3STBzZ3ZqTzE4bzQ3Mkt5bmduVjRUSnB4Zk5yeklGenpvc2x1T0pOcml4YURrNXpubzFxaUt5aUI3bW13TENjaXRoMW1DTFoxcnJWN2dtNFBWME94aElhblNpYWRSQ0JNejNMQ01hV3cwT2FTaVBTOVFiYTh1YzZIczlhWnBiR09wWnhBbzNTMEJwMzRIQjBOcGk0MTBKSFpXdGIxOA?oc=5",
+      "source": "Yahoo Finance",
+      "published_at": "2026-06-17T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "b206cee50b354b092825f0f66a515e8c",
+      "title": "IT powers Indian shares to weekly gains; Reliance, bank earnings eyed",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbGF0TVI5MFFQVjZIYVVVZHQyMU5tUWlJLTFUZ2lwNVhwV0F5bVg5UUJLN2o3UTZiRFotcS0xVUUtX0dQRVN2d2lZZ1B2a1A4SW85aXcyV2VveW5leEdZUXJvZXplV0lTX1FzU3BBaHJacG1UNGNWbnFlUlpLY1BFaHctQVhSWkZuS05WZUpBSHNMUFR6czJid3liTU1ZOUFCNFpwMFdRXzI4dw?oc=5\" target=\"_blank\">IT powers Indian shares to weekly gains; Reliance, bank earnings eyed</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbGF0TVI5MFFQVjZIYVVVZHQyMU5tUWlJLTFUZ2lwNVhwV0F5bVg5UUJLN2o3UTZiRFotcS0xVUUtX0dQRVN2d2lZZ1B2a1A4SW85aXcyV2VveW5leEdZUXJvZXplV0lTX1FzU3BBaHJacG1UNGNWbnFlUlpLY1BFaHctQVhSWkZuS05WZUpBSHNMUFR6czJid3liTU1ZOUFCNFpwMFdRXzI4dw?oc=5",
+      "source": "Reuters",
+      "published_at": "2026-07-17T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "a0135b279eb2c3777836773ee846899a",
+      "title": "Reliance Q1 Profit Tumbles 22% to \u20b920,946 Crore, Missing Estimates Despite Revenue Surge",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE5pakYyUnRHRWZ5MTFkWmQwX0FFZFhEb1J0UDA4aXRILVRVcl9lUEV3dk1hQkdpNW83Tm5NVWRPbzZ6MkhySlVhOWN0em51aFVCTU9DMlhtMlEzenZnbWRlMFJwNFZlaFNtYW1FdjN3UnVXQlV1OXc?oc=5\" target=\"_blank\">Reliance Q1 Profit Tumbles 22% to \u20b920,946 Crore, Missing Estimates Despite Revenue Surge</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">finance.biggo.com</font>",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5pakYyUnRHRWZ5MTFkWmQwX0FFZFhEb1J0UDA4aXRILVRVcl9lUEV3dk1hQkdpNW83Tm5NVWRPbzZ6MkhySlVhOWN0em51aFVCTU9DMlhtMlEzenZnbWRlMFJwNFZlaFNtYW1FdjN3UnVXQlV1OXc?oc=5",
+      "source": "finance.biggo.com",
+      "published_at": "2026-07-17T18:26:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "cb1d7eb6e55e4665e374ae08810c2f9f",
+      "title": "Reliance Industries Ltd (WBO:RLI) Q1 2027 Earnings Call Highlights: Strong Revenue Growth Amid ...",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxON3Q3VFVrT3RJSlJrbW1pMXI2NFgzcDJweWdCQzNmOFMwUDJDdzhFa0VpU09hbFpjaVNWbTRaQ19zZVQxQTZrWDJSYVpSUFYyNlhfZy1WQWk0dndwbGxNNnZ3VDZZVHh5Y05Nd2lWT1VYWnJiODgwQkxmSTBxeXloMFdjRkVzZFBvbmN6YlBUdDU3ekJhVGcyaG9HTWg?oc=5\" target=\"_blank\">Reliance Industries Ltd (WBO:RLI) Q1 2027 Earnings Call Highlights: Strong Revenue Growth Amid ...</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxON3Q3VFVrT3RJSlJrbW1pMXI2NFgzcDJweWdCQzNmOFMwUDJDdzhFa0VpU09hbFpjaVNWbTRaQ19zZVQxQTZrWDJSYVpSUFYyNlhfZy1WQWk0dndwbGxNNnZ3VDZZVHh5Y05Nd2lWT1VYWnJiODgwQkxmSTBxeXloMFdjRkVzZFBvbmN6YlBUdDU3ekJhVGcyaG9HTWg?oc=5",
+      "source": "Yahoo Finance",
+      "published_at": "2026-07-25T01:00:00",
+      "relevance_score": 0.5
+    }
+  ],
+  "sentiment_analysis": {
+    "aggregate": {
+      "overall_sentiment": "positive",
+      "average_confidence": 0.762,
+      "average_risk_score": 41.05,
+      "positive_count": 9,
+      "neutral_count": 6,
+      "negative_count": 4,
+      "total_articles": 19,
+      "key_events": []
+    },
+    "articles": [
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "fa6844911ddb1f023edac5439eb813dd",
+        "title": "Reliance Industries Stock Price Forecast. Should You Buy RELIANCE.NS?"
+      },
+      {
+        "sentiment": "negative",
+        "confidence": 0.747,
+        "risk_score": 75.0,
+        "key_events": [],
+        "explanation": "VADER compound=-0.494",
+        "article_id": "643c69cca287bff972d22d74b2d75a31",
+        "title": "Reliance slips to one-month low as key segments' earnings underwhelm"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "a167c7882b11d5f7a52534462368ed11",
+        "title": "Reliance leads India's stock benchmarks towards record high levels"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.7633,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.527",
+        "article_id": "2f53fdf5e40b54913c15600deb82891b",
+        "title": "Indian shares slip from near record highs as Reliance, HDFC Bank weigh"
+      },
+      {
+        "sentiment": "negative",
+        "confidence": 0.95,
+        "risk_score": 75.0,
+        "key_events": [],
+        "explanation": "VADER compound=-0.900",
+        "article_id": "b7095acadec24963279b139cb7116c59",
+        "title": "Reliance heads for worst day since 2024 on retail sector worries"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.340",
+        "article_id": "e7f8d4fe960d494cde82534e04d3076f",
+        "title": "India's Reliance falls after missing profit view on retail slowdown"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.9063,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.813",
+        "article_id": "1ae9473ebe48d841b23b904dee91ee81",
+        "title": "How The Story Behind Reliance Industries (NSEI:RELIANCE) Fair Value Is Quietly Changing"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "b8405c91c9a0bfecbfae48792cc3298f",
+        "title": "India File: Ambani's Reliance faces a rare January setback"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "8b7134c93afe3b16e2e4fc185b9d4d30",
+        "title": "India\u2019s Reliance tumbles into deepest oversold level in years"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "a6ad1b57b5ac3d8bdb9745900aa1fa81",
+        "title": "What Recent Developments Mean For The Reliance Industries NSEI RELIANCE Investment Story"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.95,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.915",
+        "article_id": "44bfdc22d1663135efa0f0b1c5960251",
+        "title": "Indian shares notch best day in 9 months as Reliance, financials surge after US trade deal"
+      },
+      {
+        "sentiment": "negative",
+        "confidence": 0.7633,
+        "risk_score": 75.0,
+        "key_events": [],
+        "explanation": "VADER compound=-0.527",
+        "article_id": "bc5774aa450503eca2dfb7597357f9f4",
+        "title": "Ambani's Reliance Jio hires 17 banks for IPO, will raise no new funds, sources say"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "b5d171648ca539479696adbe30ac499f",
+        "title": "How The Investment Story For Reliance Industries (NSEI:RELIANCE) Is Quietly Shifting On New Assumptions"
+      },
+      {
+        "sentiment": "negative",
+        "confidence": 0.8125,
+        "risk_score": 75.0,
+        "key_events": [],
+        "explanation": "VADER compound=-0.625",
+        "article_id": "e84e92caf95f9a26dea645c6c728c5d2",
+        "title": "Reliance helps Indian shares, but Iran war caution persists"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.8592,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.718",
+        "article_id": "a1dc98d5021431def69eb8d3f909bd2e",
+        "title": "How The Story On Reliance Industries (NSEI:RELIANCE) Is Shifting Around A \u20b91,696 Fair Value"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.9375,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.875",
+        "article_id": "96563bd95cd03252e34f65e981fb18c3",
+        "title": "Reliance Industries (NSEI:RELIANCE) Stock Fair Value Edges Higher After Analyst Fine Tuning"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.901,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.802",
+        "article_id": "b206cee50b354b092825f0f66a515e8c",
+        "title": "IT powers Indian shares to weekly gains; Reliance, bank earnings eyed"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.67,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.340",
+        "article_id": "a0135b279eb2c3777836773ee846899a",
+        "title": "Reliance Q1 Profit Tumbles 22% to \u20b920,946 Crore, Missing Estimates Despite Revenue Surge"
+      },
+      {
+        "sentiment": "positive",
+        "confidence": 0.9479,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.896",
+        "article_id": "cb1d7eb6e55e4665e374ae08810c2f9f",
+        "title": "Reliance Industries Ltd (WBO:RLI) Q1 2027 Earnings Call Highlights: Strong Revenue Growth Amid ..."
+      }
+    ]
+  },
+  "risk_assessment": {
+    "overall_risk_score": 39.6,
+    "risk_level": "Medium",
+    "dimensions": {
+      "liquidity": {
+        "score": 50.0,
+        "note": "Current ratio=1.10, Quick ratio=0.79"
+      },
+      "market": {
+        "score": 11.59,
+        "note": "Beta=0.18, 52-week range 29.0%"
+      },
+      "sector": {
+        "score": 70,
+        "note": "Sector=Energy"
+      },
+      "valuation": {
+        "score": 50.0,
+        "note": "PE=23.2 (fair)"
+      },
+      "debt": {
+        "score": 20.0,
+        "note": "D/E=0.37, Interest coverage=8.5"
+      },
+      "news_sentiment": {
+        "score": 41.05,
+        "note": "Sentiment=positive, events=[]"
+      },
+      "macroeconomic": {
+        "score": 55.0,
+        "note": "Macro risk based on static baseline (update with live feed)"
+      },
+      "earnings": {
+        "score": 50.0,
+        "note": "EPS growth YoY=0.0%, earnings misses last 4Q=0"
+      }
+    },
+    "weights": {
+      "liquidity": 0.12,
+      "market": 0.15,
+      "sector": 0.08,
+      "valuation": 0.12,
+      "debt": 0.18,
+      "news_sentiment": 0.15,
+      "macroeconomic": 0.1,
+      "earnings": 0.1
+    }
+  },
+  "predictions": {
+    "short_term": {
+      "horizon": "1-4 weeks",
+      "outlook": "bullish",
+      "rationale": "Based on 1 bullish and 0 bearish technical signals; RSI=43.9",
+      "price_target": {
+        "low": 1224.08,
+        "mid": 1481.48,
+        "high": 1738.88
+      },
+      "confidence": 0.8
+    },
+    "medium_term": {
+      "horizon": "3-6 months",
+      "outlook": "bullish",
+      "rationale": "Trend continuation expected unless macro environment changes.",
+      "price_target": {
+        "low": 1121.12,
+        "mid": 1507.22,
+        "high": 1893.32
+      },
+      "confidence": 0.68
+    },
+    "long_term": {
+      "horizon": "1-2 years",
+      "outlook": "bullish",
+      "rationale": "Long-term driven by fundamentals and earnings growth trajectory.",
+      "price_target": {
+        "low": 915.2,
+        "mid": 1558.7,
+        "high": 2202.2
+      },
+      "confidence": 0.5599999999999999
+    },
+    "technical_analysis": {
+      "current_price": 1300.0,
+      "sma20": 1294.225,
+      "sma50": 1303.3377197265625,
+      "sma200": 1404.5722888183593,
+      "ema12": 1289.4386003638026,
+      "ema26": 1295.6818723991014,
+      "macd": -6.243272035298787,
+      "rsi14": 43.9,
+      "momentum_20d": -0.3067,
+      "signals": [
+        "price_above_sma20"
+      ],
+      "bullish_signal_count": 1,
+      "bearish_signal_count": 0
+    }
+  },
+  "recommendation": {
+    "ticker": "RELIANCE.NS",
+    "recommendation": "Strong Buy",
+    "confidence": 0.9023,
+    "risk_level": "medium",
+    "investment_horizon": "long",
+    "composite_score": 83.72,
+    "score_breakdown": {
+      "valuation_score": 24.5,
+      "fundamental_score": 21.91,
+      "sentiment_score": 22.2,
+      "risk_inv_score": 15.1,
+      "total": 83.72
+    },
+    "reasoning": "Recommendation: Strong Buy. Net margin of 7.6% indicates solid profitability. Revenue grew 9.6% YoY. Risk is assessed as Medium (score: 40/100). Market sentiment is positive. ",
+    "supporting_evidence": {
+      "pe_ratio": 23.22258,
+      "net_margin": 7.6403,
+      "revenue_growth_yoy": 9.5912,
+      "overall_risk_score": 39.6,
+      "news_sentiment": "positive",
+      "short_term_outlook": "bullish"
+    }
+  }
+}

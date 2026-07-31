@@ -1,0 +1,278 @@
+# =============================================================================
+# IBM Orchestrate Workflow Configuration
+# File: workflows/orchestrate.yaml
+# =============================================================================
+# This YAML defines the IBM Orchestrate automation for the Sequential Task
+# Agent – Investment Analyst.  Each skill maps to an AI agent endpoint.
+# =============================================================================
+
+name: investment-analyst-pipeline
+version: "1.0.0"
+description: >
+  Sequential 11-step investment analysis pipeline orchestrated by IBM Orchestrate.
+  Executes data collection, validation, ratio calculation, competitor analysis,
+  news collection, sentiment analysis, risk assessment, prediction,
+  recommendation, and report generation in strict dependency order.
+
+# ---------------------------------------------------------------------------
+# Global settings
+# ---------------------------------------------------------------------------
+settings:
+  timeout_seconds: 300
+  retry_policy:
+    max_retries: 3
+    initial_delay_seconds: 2
+    backoff_multiplier: 2
+    max_delay_seconds: 30
+  error_handling: continue_with_fallback
+  logging:
+    level: INFO
+    format: json
+    destination: ibm_log_analysis
+
+# ---------------------------------------------------------------------------
+# Triggers
+# ---------------------------------------------------------------------------
+triggers:
+  - type: api
+    name: analyze_trigger
+    path: /analyze
+    method: POST
+    payload_schema:
+      type: object
+      properties:
+        ticker:
+          type: string
+          description: "Stock ticker symbol, e.g. AAPL"
+          minLength: 1
+          maxLength: 10
+      required: [ticker]
+
+  - type: schedule
+    name: daily_watchlist_refresh
+    cron: "0 6 * * 1-5"        # 06:00 UTC, Monday–Friday
+    payload:
+      tickers: ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]
+
+# ---------------------------------------------------------------------------
+# Skills (individual agent wrappers)
+# ---------------------------------------------------------------------------
+skills:
+
+  - id: data_collection_skill
+    name: "Data Collection"
+    description: "Fetch stock prices, financials, SEC filings, analyst ratings"
+    type: python_function
+    module: agents.data_collector
+    class: DataCollectorAgent
+    method: run
+    inputs:
+      ticker: "{{ trigger.payload.ticker }}"
+    outputs:
+      raw_data: "{{ result }}"
+    timeout_seconds: 60
+    retry_on_failure: true
+
+  - id: data_validation_skill
+    name: "Data Validation"
+    description: "Validate completeness, currency consistency, and data quality"
+    type: python_function
+    module: agents.validator
+    class: DataValidationAgent
+    method: run
+    inputs:
+      collected: "{{ skills.data_collection_skill.outputs.raw_data }}"
+    outputs:
+      validated_data: "{{ result }}"
+    depends_on: [data_collection_skill]
+
+  - id: ratio_calculation_skill
+    name: "KPI Extraction + Ratio Calculation"
+    description: "Extract KPIs and compute all financial ratios"
+    type: python_function
+    module: agents.ratio_agent
+    class: FinancialRatioAgent
+    method: run
+    inputs:
+      validated: "{{ skills.data_validation_skill.outputs.validated_data }}"
+    outputs:
+      enriched_data: "{{ result }}"
+    depends_on: [data_validation_skill]
+
+  - id: competitor_analysis_skill
+    name: "Competitor Analysis"
+    description: "Identify and compare peer companies in parallel"
+    type: python_async_function
+    module: agents.competitor_agent
+    class: CompetitorAgent
+    method: run
+    inputs:
+      payload: "{{ skills.ratio_calculation_skill.outputs.enriched_data }}"
+    outputs:
+      competitor_data: "{{ result }}"
+    depends_on: [ratio_calculation_skill]
+    timeout_seconds: 90
+
+  - id: news_collection_skill
+    name: "News Collection"
+    description: "Fetch, deduplicate, and rank financial news"
+    type: python_async_function
+    module: agents.news_agent
+    class: NewsAgent
+    method: run
+    inputs:
+      payload: "{{ skills.competitor_analysis_skill.outputs.competitor_data }}"
+    outputs:
+      news_data: "{{ result }}"
+    depends_on: [competitor_analysis_skill]
+    timeout_seconds: 30
+
+  - id: sentiment_analysis_skill
+    name: "Sentiment Analysis (IBM Granite)"
+    description: "Classify news sentiment using IBM Granite LLM"
+    type: python_function
+    module: agents.sentiment_agent
+    class: SentimentAgent
+    method: run
+    inputs:
+      payload: "{{ skills.news_collection_skill.outputs.news_data }}"
+    outputs:
+      sentiment_data: "{{ result }}"
+    depends_on: [news_collection_skill]
+    llm:
+      provider: ibm_watsonx
+      model_id: ibm/granite-13b-instruct-v2
+      temperature: 0.05
+      max_tokens: 256
+
+  - id: risk_assessment_skill
+    name: "Risk Assessment"
+    description: "Score 8 risk dimensions and compute Overall Risk Score (0-100)"
+    type: python_function
+    module: agents.risk_agent
+    class: RiskAgent
+    method: run
+    inputs:
+      payload: "{{ skills.sentiment_analysis_skill.outputs.sentiment_data }}"
+    outputs:
+      risk_data: "{{ result }}"
+    depends_on: [sentiment_analysis_skill]
+
+  - id: prediction_skill
+    name: "Prediction (IBM Granite)"
+    description: "Short/medium/long-term price outlook with price targets"
+    type: python_function
+    module: agents.prediction_agent
+    class: PredictionAgent
+    method: run
+    inputs:
+      payload: "{{ skills.risk_assessment_skill.outputs.risk_data }}"
+    outputs:
+      prediction_data: "{{ result }}"
+    depends_on: [risk_assessment_skill]
+    llm:
+      provider: ibm_watsonx
+      model_id: ibm/granite-13b-instruct-v2
+      temperature: 0.1
+      max_tokens: 512
+
+  - id: recommendation_skill
+    name: "Recommendation (IBM Granite)"
+    description: "Final Strong Buy → Strong Sell recommendation with explainability"
+    type: python_function
+    module: agents.recommendation_agent
+    class: RecommendationAgent
+    method: run
+    inputs:
+      payload: "{{ skills.prediction_skill.outputs.prediction_data }}"
+    outputs:
+      recommendation_data: "{{ result }}"
+    depends_on: [prediction_skill]
+    llm:
+      provider: ibm_watsonx
+      model_id: ibm/granite-13b-instruct-v2
+      temperature: 0.2
+      max_tokens: 256
+
+  - id: report_generation_skill
+    name: "Report Generation"
+    description: "Generate HTML, PDF, and JSON reports with embedded Plotly charts"
+    type: python_function
+    module: agents.report_agent
+    class: ReportAgent
+    method: run
+    inputs:
+      payload: "{{ skills.recommendation_skill.outputs.recommendation_data }}"
+    outputs:
+      final_report: "{{ result }}"
+    depends_on: [recommendation_skill]
+    timeout_seconds: 60
+
+# ---------------------------------------------------------------------------
+# Workflow execution graph
+# ---------------------------------------------------------------------------
+workflow:
+  name: sequential_investment_analysis
+  type: sequential_with_parallel_branches
+
+  steps:
+    - skill: data_collection_skill
+      step_id: step_01
+
+    - skill: data_validation_skill
+      step_id: step_02
+      depends_on: [step_01]
+
+    - skill: ratio_calculation_skill
+      step_id: step_03
+      depends_on: [step_02]
+
+    # Steps 4 & 5 can run in parallel since they are independent of each other
+    - parallel:
+        - skill: competitor_analysis_skill
+          step_id: step_04a
+          depends_on: [step_03]
+
+        - skill: news_collection_skill
+          step_id: step_04b
+          depends_on: [step_03]
+
+    - skill: sentiment_analysis_skill
+      step_id: step_05
+      depends_on: [step_04b]
+
+    - skill: risk_assessment_skill
+      step_id: step_06
+      depends_on: [step_05, step_04a]
+
+    - skill: prediction_skill
+      step_id: step_07
+      depends_on: [step_06]
+
+    - skill: recommendation_skill
+      step_id: step_08
+      depends_on: [step_07]
+
+    - skill: report_generation_skill
+      step_id: step_09
+      depends_on: [step_08]
+
+  output:
+    source: step_09
+    key: final_report
+
+# ---------------------------------------------------------------------------
+# Notifications (optional)
+# ---------------------------------------------------------------------------
+notifications:
+  on_success:
+    - type: webhook
+      url: "{{ env.WEBHOOK_SUCCESS_URL }}"
+      payload:
+        event: analysis_complete
+        ticker: "{{ trigger.payload.ticker }}"
+        recommendation: "{{ steps.step_08.outputs.recommendation_data.recommendation.recommendation }}"
+  on_failure:
+    - type: email
+      to: "{{ env.ADMIN_EMAIL }}"
+      subject: "Investment Analyst Pipeline Failed – {{ trigger.payload.ticker }}"

@@ -1,0 +1,600 @@
+{
+  "ticker": "TCS.NS",
+  "original_ticker": "TCS",
+  "timestamp": "2026-07-31T07:23:23.815181",
+  "analyst_ratings": [],
+  "earnings_history": [],
+  "sec_filings": [],
+  "_run_id": "8591828f-9e6",
+  "validation_report": {
+    "ticker": "TCS.NS",
+    "is_valid": true,
+    "issue_count": 0,
+    "issues": [],
+    "missing_fields": [],
+    "warnings": [],
+    "timestamp": "2026-07-31T07:23:23.828661"
+  },
+  "kpis": {
+    "revenue": 2670210000000.0,
+    "net_income": 492100000000.0,
+    "gross_profit": 1204180000000.0,
+    "operating_income": 670220000000.0,
+    "ebitda": 722740000000.0,
+    "interest_expense": 12270000000.0,
+    "total_assets": 1823720000000.0,
+    "total_liabilities": 738940000000.0,
+    "total_equity": 1084780000000.0,
+    "current_assets": 1357050000000.0,
+    "current_liabilities": 609140000000.0,
+    "total_debt": 112830000000.0,
+    "cash": 64050000000.0,
+    "inventory": 290000000.0,
+    "book_value_per_share": 303.014,
+    "free_cash_flow": 479480000000.0,
+    "operating_cash_flow": 520940000000.0,
+    "eps": 136.91,
+    "pe_ratio": 17.39683,
+    "peg_ratio": 3.0,
+    "pb_ratio": 7.860363,
+    "dividend_yield": 2.66,
+    "market_cap": 8617560899584,
+    "shares_outstanding": 3618087518
+  },
+  "ratios": {
+    "current_ratio": 2.2278,
+    "quick_ratio": 2.2273,
+    "debt_equity_ratio": 0.104,
+    "interest_coverage": 58.903,
+    "gross_margin": 45.0968,
+    "operating_margin": 25.0999,
+    "net_margin": 18.4293,
+    "roe": 45.364,
+    "roa": 26.9833,
+    "free_cash_flow_margin": 17.9566,
+    "revenue_growth_yoy": 4.5812,
+    "eps_growth_yoy": 1.3563,
+    "pe_ratio": 17.39683,
+    "pb_ratio": 7.860363,
+    "peg_ratio": 3.0,
+    "ps_ratio": 3.2273,
+    "ev_ebitda": 11.991,
+    "dividend_yield": 266.0,
+    "payout_ratio": 38.51
+  },
+  "competitor_analysis": {
+    "target": "TCS.NS",
+    "peers": [
+      "INFY.NS",
+      "WIPRO.NS",
+      "HCLTECH.NS",
+      "TECHM.NS"
+    ],
+    "comparison_table": [
+      {
+        "ticker": "TCS.NS",
+        "name": "TATA CONSULTANCY SERV LT",
+        "sector": "Technology",
+        "market_cap": 8617560899584,
+        "revenue": 2670210000000.0,
+        "net_income": 492100000000.0,
+        "ebitda": 722740000000.0,
+        "eps": 136.91,
+        "pe_ratio": 17.39683,
+        "pb_ratio": 7.860363,
+        "gross_margin": 45.0968,
+        "operating_margin": 25.0999,
+        "net_margin": 18.4293,
+        "revenue_growth_yoy": 4.5812,
+        "roe": 45.364,
+        "debt_equity_ratio": 0.104,
+        "dividend_yield": 266.0,
+        "current_price": 2381.8,
+        "rank": 1
+      },
+      {
+        "ticker": "INFY.NS",
+        "name": "INFOSYS LIMITED",
+        "sector": "Technology",
+        "market_cap": 4607015649280,
+        "revenue": 20158000000.0,
+        "net_income": 3313000000.0,
+        "ebitda": 5105000000.0,
+        "eps": 77.51,
+        "pe_ratio": 14.675526,
+        "pb_ratio": 5.0097895,
+        "gross_margin": 30.1568,
+        "operating_margin": 20.2848,
+        "net_margin": 16.4352,
+        "revenue_growth_yoy": 4.5702,
+        "roe": 33.6687,
+        "debt_equity_ratio": 0.0983,
+        "dividend_yield": 433.0,
+        "current_price": 1137.5,
+        "rank": 2
+      },
+      {
+        "ticker": "WIPRO.NS",
+        "name": "WIPRO LTD",
+        "sector": "Technology",
+        "market_cap": 1829689360384,
+        "revenue": 926240000000.0,
+        "net_income": 131974000000.0,
+        "ebitda": 210438000000.0,
+        "eps": 12.78,
+        "pe_ratio": 14.472614,
+        "pb_ratio": 2.3615935,
+        "gross_margin": 29.1553,
+        "operating_margin": 16.1001,
+        "net_margin": 14.2484,
+        "revenue_growth_yoy": 3.9686,
+        "roe": 14.864,
+        "debt_equity_ratio": 0.2285,
+        "dividend_yield": 436.0,
+        "current_price": 184.96,
+        "rank": 4
+      },
+      {
+        "ticker": "HCLTECH.NS",
+        "name": "HCL TECHNOLOGIES LTD",
+        "sector": "Technology",
+        "market_cap": 3664420012032,
+        "revenue": 1301440000000.0,
+        "net_income": 166420000000.0,
+        "ebitda": 273260000000.0,
+        "eps": 64.66,
+        "pe_ratio": 20.944942,
+        "pb_ratio": 4.939323,
+        "gross_margin": 46.9557,
+        "operating_margin": 31.3645,
+        "net_margin": 12.7874,
+        "revenue_growth_yoy": 11.1819,
+        "roe": 22.1312,
+        "debt_equity_ratio": 0.0694,
+        "dividend_yield": 446.0,
+        "current_price": 1354.3,
+        "rank": 3
+      },
+      {
+        "ticker": "TECHM.NS",
+        "name": "TECH MAHINDRA LIMITED",
+        "sector": "Technology",
+        "market_cap": 1469446619136,
+        "revenue": 568154000000.0,
+        "net_income": 48109000000.0,
+        "ebitda": 87921000000.0,
+        "eps": 58.75,
+        "pe_ratio": 28.234894,
+        "pb_ratio": 4.9604077,
+        "gross_margin": 28.1992,
+        "operating_margin": 13.0033,
+        "net_margin": 8.4676,
+        "revenue_growth_yoy": 7.2225,
+        "roe": 15.9953,
+        "debt_equity_ratio": 0.0727,
+        "dividend_yield": 310.0,
+        "current_price": 1658.8,
+        "rank": 5
+      }
+    ],
+    "ranked": [
+      {
+        "ticker": "TCS.NS",
+        "name": "TATA CONSULTANCY SERV LT",
+        "sector": "Technology",
+        "market_cap": 8617560899584,
+        "revenue": 2670210000000.0,
+        "net_income": 492100000000.0,
+        "ebitda": 722740000000.0,
+        "eps": 136.91,
+        "pe_ratio": 17.39683,
+        "pb_ratio": 7.860363,
+        "gross_margin": 45.0968,
+        "operating_margin": 25.0999,
+        "net_margin": 18.4293,
+        "revenue_growth_yoy": 4.5812,
+        "roe": 45.364,
+        "debt_equity_ratio": 0.104,
+        "dividend_yield": 266.0,
+        "current_price": 2381.8,
+        "rank": 1
+      },
+      {
+        "ticker": "INFY.NS",
+        "name": "INFOSYS LIMITED",
+        "sector": "Technology",
+        "market_cap": 4607015649280,
+        "revenue": 20158000000.0,
+        "net_income": 3313000000.0,
+        "ebitda": 5105000000.0,
+        "eps": 77.51,
+        "pe_ratio": 14.675526,
+        "pb_ratio": 5.0097895,
+        "gross_margin": 30.1568,
+        "operating_margin": 20.2848,
+        "net_margin": 16.4352,
+        "revenue_growth_yoy": 4.5702,
+        "roe": 33.6687,
+        "debt_equity_ratio": 0.0983,
+        "dividend_yield": 433.0,
+        "current_price": 1137.5,
+        "rank": 2
+      },
+      {
+        "ticker": "HCLTECH.NS",
+        "name": "HCL TECHNOLOGIES LTD",
+        "sector": "Technology",
+        "market_cap": 3664420012032,
+        "revenue": 1301440000000.0,
+        "net_income": 166420000000.0,
+        "ebitda": 273260000000.0,
+        "eps": 64.66,
+        "pe_ratio": 20.944942,
+        "pb_ratio": 4.939323,
+        "gross_margin": 46.9557,
+        "operating_margin": 31.3645,
+        "net_margin": 12.7874,
+        "revenue_growth_yoy": 11.1819,
+        "roe": 22.1312,
+        "debt_equity_ratio": 0.0694,
+        "dividend_yield": 446.0,
+        "current_price": 1354.3,
+        "rank": 3
+      },
+      {
+        "ticker": "WIPRO.NS",
+        "name": "WIPRO LTD",
+        "sector": "Technology",
+        "market_cap": 1829689360384,
+        "revenue": 926240000000.0,
+        "net_income": 131974000000.0,
+        "ebitda": 210438000000.0,
+        "eps": 12.78,
+        "pe_ratio": 14.472614,
+        "pb_ratio": 2.3615935,
+        "gross_margin": 29.1553,
+        "operating_margin": 16.1001,
+        "net_margin": 14.2484,
+        "revenue_growth_yoy": 3.9686,
+        "roe": 14.864,
+        "debt_equity_ratio": 0.2285,
+        "dividend_yield": 436.0,
+        "current_price": 184.96,
+        "rank": 4
+      },
+      {
+        "ticker": "TECHM.NS",
+        "name": "TECH MAHINDRA LIMITED",
+        "sector": "Technology",
+        "market_cap": 1469446619136,
+        "revenue": 568154000000.0,
+        "net_income": 48109000000.0,
+        "ebitda": 87921000000.0,
+        "eps": 58.75,
+        "pe_ratio": 28.234894,
+        "pb_ratio": 4.9604077,
+        "gross_margin": 28.1992,
+        "operating_margin": 13.0033,
+        "net_margin": 8.4676,
+        "revenue_growth_yoy": 7.2225,
+        "roe": 15.9953,
+        "debt_equity_ratio": 0.0727,
+        "dividend_yield": 310.0,
+        "current_price": 1658.8,
+        "rank": 5
+      }
+    ],
+    "best_value_pe": {
+      "ticker": "WIPRO.NS",
+      "name": "WIPRO LTD",
+      "sector": "Technology",
+      "market_cap": 1829689360384,
+      "revenue": 926240000000.0,
+      "net_income": 131974000000.0,
+      "ebitda": 210438000000.0,
+      "eps": 12.78,
+      "pe_ratio": 14.472614,
+      "pb_ratio": 2.3615935,
+      "gross_margin": 29.1553,
+      "operating_margin": 16.1001,
+      "net_margin": 14.2484,
+      "revenue_growth_yoy": 3.9686,
+      "roe": 14.864,
+      "debt_equity_ratio": 0.2285,
+      "dividend_yield": 436.0,
+      "current_price": 184.96,
+      "rank": 4
+    },
+    "highest_margin": {
+      "ticker": "TCS.NS",
+      "name": "TATA CONSULTANCY SERV LT",
+      "sector": "Technology",
+      "market_cap": 8617560899584,
+      "revenue": 2670210000000.0,
+      "net_income": 492100000000.0,
+      "ebitda": 722740000000.0,
+      "eps": 136.91,
+      "pe_ratio": 17.39683,
+      "pb_ratio": 7.860363,
+      "gross_margin": 45.0968,
+      "operating_margin": 25.0999,
+      "net_margin": 18.4293,
+      "revenue_growth_yoy": 4.5812,
+      "roe": 45.364,
+      "debt_equity_ratio": 0.104,
+      "dividend_yield": 266.0,
+      "current_price": 2381.8,
+      "rank": 1
+    },
+    "fastest_growth": {
+      "ticker": "HCLTECH.NS",
+      "name": "HCL TECHNOLOGIES LTD",
+      "sector": "Technology",
+      "market_cap": 3664420012032,
+      "revenue": 1301440000000.0,
+      "net_income": 166420000000.0,
+      "ebitda": 273260000000.0,
+      "eps": 64.66,
+      "pe_ratio": 20.944942,
+      "pb_ratio": 4.939323,
+      "gross_margin": 46.9557,
+      "operating_margin": 31.3645,
+      "net_margin": 12.7874,
+      "revenue_growth_yoy": 11.1819,
+      "roe": 22.1312,
+      "debt_equity_ratio": 0.0694,
+      "dividend_yield": 446.0,
+      "current_price": 1354.3,
+      "rank": 3
+    }
+  },
+  "news": [
+    {
+      "id": "4f058e9a4552151a612d6bec975e6f21",
+      "title": "India's L&T Infotech, Mindtree merge to create $18 billion tech company",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcjdHWl9iYU1iajgxZmdldWgxUTZSVlFieUpESHdac2VHOXoxMENDbVBSajkxVlQzMUhwNFNBVFh0MGRqOFlJdmhlQllvVzJ2Y1U0ZGQ0ZHZqMzdralUtenJhYmdjaGlaaEtvQ09mcnM4TW5xSVlSMUtjVDZDaWNERi1jUzhheGlQbnRSX2hUOUlEVXFtUEFkR3drcWFkNzZwMWZmZkRXcHg?oc=5\" target=\"_blank\">India's L&T Infotech, Mindtree merge to create $18 billion tech company</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Reuters</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcjdHWl9iYU1iajgxZmdldWgxUTZSVlFieUpESHdac2VHOXoxMENDbVBSajkxVlQzMUhwNFNBVFh0MGRqOFlJdmhlQllvVzJ2Y1U0ZGQ0ZHZqMzdralUtenJhYmdjaGlaaEtvQ09mcnM4TW5xSVlSMUtjVDZDaWNERi1jUzhheGlQbnRSX2hUOUlEVXFtUEFkR3drcWFkNzZwMWZmZkRXcHg?oc=5",
+      "source": "Reuters",
+      "published_at": "2022-05-06T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "bf1a0490daefb2f5b585914d6184677d",
+      "title": "Tata Consultancy Services - Negative Breakout: These 10 stocks cross below their 200 DMAs",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi7wFBVV95cUxPT0hYR2FEaXVoUUhXUnVPdXlWZi1ialVyQ1poMDg4Z0ZGdzhFdDRzX0lZOTJHaXhFYV9WZW96cTJCa3RoUkFoQ2FuN25uSEVPRGs2VHNnNFkycTlTTE94WGEyNzB0bDVtZ1hSc0ZtNmhPR2JJVmFaTFBERGJ2MW5peUYtSjQ5Zjd6VXczV2FPMzctMnBjZGRKbmxjRTYtUTlISDJ6QkxHQ3dkMW5Mel9JYjRTZGlxTkFEMU5RdmxlbHlGcnVQSW8tY01KQkdhbktydTlKd2w3OURtV1VDN1J0YlRnXzc2VFZPcURuZHJadw?oc=5\" target=\"_blank\">Tata Consultancy Services - Negative Breakout: These 10 stocks cross below their 200 DMAs</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">economictimes.com</font>",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPT0hYR2FEaXVoUUhXUnVPdXlWZi1ialVyQ1poMDg4Z0ZGdzhFdDRzX0lZOTJHaXhFYV9WZW96cTJCa3RoUkFoQ2FuN25uSEVPRGs2VHNnNFkycTlTTE94WGEyNzB0bDVtZ1hSc0ZtNmhPR2JJVmFaTFBERGJ2MW5peUYtSjQ5Zjd6VXczV2FPMzctMnBjZGRKbmxjRTYtUTlISDJ6QkxHQ3dkMW5Mel9JYjRTZGlxTkFEMU5RdmxlbHlGcnVQSW8tY01KQkdhbktydTlKd2w3OURtV1VDN1J0YlRnXzc2VFZPcURuZHJadw?oc=5",
+      "source": "economictimes.com",
+      "published_at": "2026-01-16T08:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "b689a4a2fd39e0b9d0868478b140f0a2",
+      "title": "Who Controls the Revenue Game Among the 10 Largest Companies in India? (Updated 2026 List)",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMic0FVX3lxTE1aX3Y0bTBNcHZGQnBxZGVWcmRPQ0t3WEVJcWw0REdqcWdPWkdiM3B3YWM1YmNUZkdybzZGTEhQYnFGRG9HX1N3SGFaNl9PeENTVk53Tjg5dlpaQkhUWFZKUkc4R3Azci1oak1BVlpJa3NtTTA?oc=5\" target=\"_blank\">Who Controls the Revenue Game Among the 10 Largest Companies in India? (Updated 2026 List)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Business Viewpoint Magazine</font>",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1aX3Y0bTBNcHZGQnBxZGVWcmRPQ0t3WEVJcWw0REdqcWdPWkdiM3B3YWM1YmNUZkdybzZGTEhQYnFGRG9HX1N3SGFaNl9PeENTVk53Tjg5dlpaQkhUWFZKUkc4R3Azci1oak1BVlpJa3NtTTA?oc=5",
+      "source": "Business Viewpoint Magazine",
+      "published_at": "2026-04-10T01:33:59",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "0bb247ebd329eadd825c5d119734d1d7",
+      "title": "Infosys, TCS and other IT stocks slide for third straight session as AI worries mount",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi7wFBVV95cUxPeFg1QV9MOWZxYWdhMlhtazJFeTNMNUZLSlNoMWZKLWl0a0MzMGNTaHM1SDNhRVpwc0duZGFMR09qUUxRV1V3M3BfVW8tOXVPNi1HZ2VqWlZyd2lXRHViYVRxMEw3aUI0MDJSemZmM3R3SGtreXZKblM5QklGdHdFOG9fSUN1Z0d6ZkRYcWg4eU9rLVBjeG82ZWxQSTVURW9DZkZEeWZLT2pta0lZeGYtS29POUM0cjNSMy1jUjZxVG1YVmE0cVc3cTdmcWR4d1lSQ3RjeDFZd19ISDBfcUplMkN3Z1huMFFRRDI4R0phWdIB9AFBVV95cUxNSzhoLTFIamppdnRKTnlyZGd4bURuWW1vX0d3dXdnZkZFbHBOT2dSbzZ4a016OHdGbENFdUd5ekFNLVRBTmRUMjVsbFFBay1xbkRxUUl2VWJ1NVJzOTFMRlo5eVBYa0JQWFo2Nmt5T01mWnpMTFRXTDhrdUExbWUzMTMxbzZOSEVPN29pNDhZUnJGZXRIMW9Pai1sY05uWklLMkhBU0xtaUo2bVhRYWdBOU1FaTJUUWQxeXhyd0p2LXE2a2hhYjVFTGxyQloyUVVGeEZrNHVDN0UzUzNKOE9nZnpXZDZURzlzclBTNHJWS0NNU0Fv?oc=5\" target=\"_blank\">Infosys, TCS and other IT stocks slide for third straight session as AI worries mount</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">economictimes.com</font>",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPeFg1QV9MOWZxYWdhMlhtazJFeTNMNUZLSlNoMWZKLWl0a0MzMGNTaHM1SDNhRVpwc0duZGFMR09qUUxRV1V3M3BfVW8tOXVPNi1HZ2VqWlZyd2lXRHViYVRxMEw3aUI0MDJSemZmM3R3SGtreXZKblM5QklGdHdFOG9fSUN1Z0d6ZkRYcWg4eU9rLVBjeG82ZWxQSTVURW9DZkZEeWZLT2pta0lZeGYtS29POUM0cjNSMy1jUjZxVG1YVmE0cVc3cTdmcWR4d1lSQ3RjeDFZd19ISDBfcUplMkN3Z1huMFFRRDI4R0phWdIB9AFBVV95cUxNSzhoLTFIamppdnRKTnlyZGd4bURuWW1vX0d3dXdnZkZFbHBOT2dSbzZ4a016OHdGbENFdUd5ekFNLVRBTmRUMjVsbFFBay1xbkRxUUl2VWJ1NVJzOTFMRlo5eVBYa0JQWFo2Nmt5T01mWnpMTFRXTDhrdUExbWUzMTMxbzZOSEVPN29pNDhZUnJGZXRIMW9Pai1sY05uWklLMkhBU0xtaUo2bVhRYWdBOU1FaTJUUWQxeXhyd0p2LXE2a2hhYjVFTGxyQloyUVVGeEZrNHVDN0UzUzNKOE9nZnpXZDZURzlzclBTNHJWS0NNU0Fv?oc=5",
+      "source": "economictimes.com",
+      "published_at": "2026-05-14T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "fd00d233216e38e7b8eb079f26a3ddb1",
+      "title": "Tata Consultancy Services - 15 largecap stocks still down 30\u201350% from their yearly highs. Do you own any?",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMigAJBVV95cUxOd0drenFPS29qY1FCZ1RHZUtENGxrMDJtVkVtWlMxVkVmNlZucmRCUkc0TWN1ZlJ3SDREWkI2MEpxaHpQTWZGN2ZWS0dmeWVudkNhQ0pYOGoxSWQ0NUNRUnZQanZqaGI5TXBCR09WMHhtX3Bpd0VKV2hKRDR6TWItblBrYko0bm1CSDhWVmRuczVpMmpPT3V3RWpYMVRST3IwNERjRGFJMDkteVNuWnk5UUV0U2ZUdV84bzN5TUdOYkhWazZsZkJzYmJyQS1qT3Z2UDh5cVRpa01ndHdGYVFPQkg3UU1MenNPVXhxQW56MUFYbTd2dFlSZGZ3T19wY3JH?oc=5\" target=\"_blank\">Tata Consultancy Services - 15 largecap stocks still down 30\u201350% from their yearly highs. Do you own any?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">economictimes.com</font>",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOd0drenFPS29qY1FCZ1RHZUtENGxrMDJtVkVtWlMxVkVmNlZucmRCUkc0TWN1ZlJ3SDREWkI2MEpxaHpQTWZGN2ZWS0dmeWVudkNhQ0pYOGoxSWQ0NUNRUnZQanZqaGI5TXBCR09WMHhtX3Bpd0VKV2hKRDR6TWItblBrYko0bm1CSDhWVmRuczVpMmpPT3V3RWpYMVRST3IwNERjRGFJMDkteVNuWnk5UUV0U2ZUdV84bzN5TUdOYkhWazZsZkJzYmJyQS1qT3Z2UDh5cVRpa01ndHdGYVFPQkg3UU1MenNPVXhxQW56MUFYbTd2dFlSZGZ3T19wY3JH?oc=5",
+      "source": "economictimes.com",
+      "published_at": "2026-06-19T07:00:00",
+      "relevance_score": 0.5
+    },
+    {
+      "id": "984989a5fb6b9b548070c8036c54e34e",
+      "title": "Persistent Systems - TCS, Infosys, 8 other IT stocks plunge up to 38% in 2026. How many do you own?",
+      "summary": "<a href=\"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQeXJpMDU0WGpyRzVqRVVCZDFDRWdBOE1MY1ZqbUNFbjBGNGdJTUZiX1pZVlltNjBpRTI5bFpfcGs2NWx5NEpGMzJPd1BUeXNyQUVFaHB5R2djQ1NEMnItNVV1SDRWOHVqTFV2ay0zTmx1d25pclJadG95QWVpUE55ZUYtenBWMnU5VzJRbEstVVpZZTctTXotNllGdVNoUHRsMkI5V2o4VkQxcEJIR21QSmFzQkM2Yjl6di1sRmlhS0hCdkw0TE1NUER5MGw2TTlJaUNmZDItNHgzbldXV3cyam9GRmJidlJTVTQ3QmdFM1V1anF3UFFF?oc=5\" target=\"_blank\">Persistent Systems - TCS, Infosys, 8 other IT stocks plunge up to 38% in 2026. How many do you own?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">economictimes.com</font>",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQeXJpMDU0WGpyRzVqRVVCZDFDRWdBOE1MY1ZqbUNFbjBGNGdJTUZiX1pZVlltNjBpRTI5bFpfcGs2NWx5NEpGMzJPd1BUeXNyQUVFaHB5R2djQ1NEMnItNVV1SDRWOHVqTFV2ay0zTmx1d25pclJadG95QWVpUE55ZUYtenBWMnU5VzJRbEstVVpZZTctTXotNllGdVNoUHRsMkI5V2o4VkQxcEJIR21QSmFzQkM2Yjl6di1sRmlhS0hCdkw0TE1NUER5MGw2TTlJaUNmZDItNHgzbldXV3cyam9GRmJidlJTVTQ3QmdFM1V1anF3UFFF?oc=5",
+      "source": "economictimes.com",
+      "published_at": "2026-06-24T07:00:00",
+      "relevance_score": 0.5
+    }
+  ],
+  "sentiment_analysis": {
+    "aggregate": {
+      "overall_sentiment": "neutral",
+      "average_confidence": 0.694,
+      "average_risk_score": 53.33,
+      "positive_count": 1,
+      "neutral_count": 3,
+      "negative_count": 2,
+      "total_articles": 6,
+      "key_events": []
+    },
+    "articles": [
+      {
+        "sentiment": "positive",
+        "confidence": 0.747,
+        "risk_score": 20.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.494",
+        "article_id": "4f058e9a4552151a612d6bec975e6f21",
+        "title": "India's L&T Infotech, Mindtree merge to create $18 billion tech company"
+      },
+      {
+        "sentiment": "negative",
+        "confidence": 0.9063,
+        "risk_score": 75.0,
+        "key_events": [],
+        "explanation": "VADER compound=-0.813",
+        "article_id": "bf1a0490daefb2f5b585914d6184677d",
+        "title": "Tata Consultancy Services - Negative Breakout: These 10 stocks cross below their 200 DMAs"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "b689a4a2fd39e0b9d0868478b140f0a2",
+        "title": "Who Controls the Revenue Game Among the 10 Largest Companies in India? (Updated 2026 List)"
+      },
+      {
+        "sentiment": "negative",
+        "confidence": 0.7107,
+        "risk_score": 75.0,
+        "key_events": [],
+        "explanation": "VADER compound=-0.421",
+        "article_id": "0bb247ebd329eadd825c5d119734d1d7",
+        "title": "Infosys, TCS and other IT stocks slide for third straight session as AI worries mount"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "fd00d233216e38e7b8eb079f26a3ddb1",
+        "title": "Tata Consultancy Services - 15 largecap stocks still down 30\u201350% from their yearly highs. Do you own any?"
+      },
+      {
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "risk_score": 50.0,
+        "key_events": [],
+        "explanation": "VADER compound=0.000",
+        "article_id": "984989a5fb6b9b548070c8036c54e34e",
+        "title": "Persistent Systems - TCS, Infosys, 8 other IT stocks plunge up to 38% in 2026. How many do you own?"
+      }
+    ]
+  },
+  "risk_assessment": {
+    "overall_risk_score": 39.43,
+    "risk_level": "Medium",
+    "dimensions": {
+      "liquidity": {
+        "score": 15.0,
+        "note": "Current ratio=2.23, Quick ratio=2.23"
+      },
+      "market": {
+        "score": 27.79,
+        "note": "Beta=0.24, 52-week range 69.5%"
+      },
+      "sector": {
+        "score": 55,
+        "note": "Sector=Technology"
+      },
+      "valuation": {
+        "score": 58.0,
+        "note": "PE=17.4 (fair)"
+      },
+      "debt": {
+        "score": 20.0,
+        "note": "D/E=0.10, Interest coverage=58.9"
+      },
+      "news_sentiment": {
+        "score": 53.33,
+        "note": "Sentiment=neutral, events=[]"
+      },
+      "macroeconomic": {
+        "score": 55.0,
+        "note": "Macro risk based on static baseline (update with live feed)"
+      },
+      "earnings": {
+        "score": 50.0,
+        "note": "EPS growth YoY=0.0%, earnings misses last 4Q=0"
+      }
+    },
+    "weights": {
+      "liquidity": 0.12,
+      "market": 0.15,
+      "sector": 0.08,
+      "valuation": 0.12,
+      "debt": 0.18,
+      "news_sentiment": 0.15,
+      "macroeconomic": 0.1,
+      "earnings": 0.1
+    }
+  },
+  "predictions": {
+    "short_term": {
+      "horizon": "1-4 weeks",
+      "outlook": "bullish",
+      "rationale": "Based on 3 bullish and 0 bearish technical signals; RSI=59.92",
+      "price_target": {
+        "low": 2244.32,
+        "mid": 2713.89,
+        "high": 3183.47
+      },
+      "confidence": 0.85
+    },
+    "medium_term": {
+      "horizon": "3-6 months",
+      "outlook": "bullish",
+      "rationale": "Trend continuation expected unless macro environment changes.",
+      "price_target": {
+        "low": 2056.49,
+        "mid": 2760.85,
+        "high": 3465.21
+      },
+      "confidence": 0.7224999999999999
+    },
+    "long_term": {
+      "horizon": "1-2 years",
+      "outlook": "bullish",
+      "rationale": "Long-term driven by fundamentals and earnings growth trajectory.",
+      "price_target": {
+        "low": 1680.84,
+        "mid": 2854.77,
+        "high": 4028.7
+      },
+      "confidence": 0.595
+    },
+    "technical_analysis": {
+      "current_price": 2381.800048828125,
+      "sma20": 2221.1138244628905,
+      "sma50": 2186.5799145507813,
+      "sma200": 2623.4394952392577,
+      "ema12": 2308.6971854240132,
+      "ema26": 2241.150570206355,
+      "macd": 67.5466152176582,
+      "rsi14": 59.92,
+      "momentum_20d": 14.395,
+      "signals": [
+        "price_above_sma20",
+        "price_above_sma50",
+        "positive_macd"
+      ],
+      "bullish_signal_count": 3,
+      "bearish_signal_count": 0
+    }
+  },
+  "recommendation": {
+    "ticker": "TCS.NS",
+    "recommendation": "Buy",
+    "confidence": 0.7947,
+    "risk_level": "medium",
+    "investment_horizon": "medium",
+    "composite_score": 65.78,
+    "score_breakdown": {
+      "valuation_score": 12.5,
+      "fundamental_score": 25,
+      "sentiment_score": 13.14,
+      "risk_inv_score": 15.14,
+      "total": 65.78
+    },
+    "reasoning": "Recommendation: Buy. Net margin of 18.4% indicates solid profitability. Revenue grew 4.6% YoY. Risk is assessed as Medium (score: 39/100). Market sentiment is neutral. ",
+    "supporting_evidence": {
+      "pe_ratio": 17.39683,
+      "net_margin": 18.4293,
+      "revenue_growth_yoy": 4.5812,
+      "overall_risk_score": 39.43,
+      "news_sentiment": "neutral",
+      "short_term_outlook": "bullish"
+    }
+  }
+}
