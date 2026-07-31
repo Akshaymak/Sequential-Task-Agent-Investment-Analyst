@@ -39,6 +39,11 @@ _MAX_ARTICLES = 30
 _DEDUP_THRESHOLD = 0.8   # Jaccard similarity threshold for title dedup
 
 
+def _has_real_api_key(value: str) -> bool:
+    key = (value or "").strip()
+    return bool(key) and not key.upper().startswith("CHANGE_ME")
+
+
 # ---------------------------------------------------------------------------
 # Deduplication helpers
 # ---------------------------------------------------------------------------
@@ -82,7 +87,7 @@ def _article_id(title: str, url: str) -> str:
 
 @retry(**_RETRY)
 async def _fetch_newsapi(ticker: str, company_name: str, client: httpx.AsyncClient) -> list[dict]:
-    if not settings.newsapi_key:
+    if not _has_real_api_key(settings.newsapi_key):
         return []
     from_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     query = f'"{company_name}" OR "{ticker}" stock'
@@ -123,7 +128,7 @@ async def _fetch_newsapi(ticker: str, company_name: str, client: httpx.AsyncClie
 
 @retry(**_RETRY)
 async def _fetch_marketaux(ticker: str, client: httpx.AsyncClient) -> list[dict]:
-    if not settings.marketaux_api_key:
+    if not _has_real_api_key(settings.marketaux_api_key):
         return []
     resp = await client.get(
         f"{settings.marketaux_base_url}/news/all",
