@@ -238,7 +238,6 @@ def _price_targets(current: float, outlook: str, risk_score: float) -> dict[str,
 
 def _build_summary(payload: dict, ta: dict) -> str:
     info = payload.get("yfinance", {}).get("info", {})
-    kpis = payload.get("kpis", {})
     ratios = payload.get("ratios", {})
     risk = payload.get("risk_assessment", {})
     sentiment = payload.get("sentiment_analysis", {}).get("aggregate", {})

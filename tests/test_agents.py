@@ -7,12 +7,10 @@ Run with:  pytest tests/ -v --cov=agents --cov=backend
 
 from __future__ import annotations
 
-import asyncio
 import pytest
-from unittest.mock import AsyncMock, MagicMock, patch
 
 from agents.validator import DataValidationAgent
-from agents.ratio_agent import FinancialRatioAgent, extract_kpis, calculate_ratios
+from agents.ratio_agent import FinancialRatioAgent
 from agents.sentiment_agent import SentimentAgent, _vader_sentiment, _extract_events
 from agents.risk_agent import RiskAgent
 from agents.recommendation_agent import RecommendationAgent
