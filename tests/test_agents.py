@@ -407,6 +407,37 @@ class TestNewsAgent:
         assert isinstance(result["news"], list)
 
     @pytest.mark.asyncio
+    async def test_placeholder_api_keys_use_rss_fallback(self, monkeypatch):
+        """Placeholder API keys should be treated as unset so RSS fallback still runs."""
+        import httpx
+        import respx
+        from agents import news_agent
+
+        monkeypatch.setattr(news_agent.settings, "newsapi_key", "CHANGE_ME_NEWSAPI_KEY")
+        monkeypatch.setattr(news_agent.settings, "marketaux_api_key", "CHANGE_ME_MARKETAUX_KEY")
+
+        with respx.mock(assert_all_called=False) as mock:
+            newsapi_route = mock.get(url__regex=r"newsapi\.org").mock(
+                return_value=httpx.Response(200, json={"articles": []})
+            )
+            marketaux_route = mock.get(url__regex=r"api\.marketaux\.com").mock(
+                return_value=httpx.Response(200, json={"data": []})
+            )
+            mock.get(url__regex=r"feeds\.finance\.yahoo\.com").mock(
+                return_value=httpx.Response(200, text=_YAHOO_RSS)
+            )
+            mock.get(url__regex=r"news\.google\.com").mock(
+                return_value=httpx.Response(200, text=_GNEWS_RSS)
+            )
+
+            payload = {"ticker": "AAPL", "yfinance": {"info": {"shortName": "Apple Inc."}}}
+            result = await news_agent.NewsAgent().run(payload)
+
+        assert newsapi_route.called is False
+        assert marketaux_route.called is False
+        assert len(result["news"]) >= 1
+
+    @pytest.mark.asyncio
     async def test_google_news_strips_source_from_title(self):
         """Source names appended by Google News (e.g. 'Title - Reuters') should be split out."""
         import httpx
@@ -423,4 +454,3 @@ class TestNewsAgent:
         assert len(articles) == 1
         assert articles[0]["title"] == "Apple stock hits all-time high"
         assert articles[0]["source"] == "Reuters"
-
